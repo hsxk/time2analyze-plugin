@@ -1,8 +1,8 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "time2analyze",
-  "version": "0.1.0",
-  "description": "Time2Analyze Japan EDINET disclosure MCP and specialist financial analysis skills",
+  "version": "0.2.0",
+  "description": "Time2Analyze Japan EDINET disclosure MCP and 7 specialist financial analysis skills",
   "owner": {
     "name": "Time2Analyze"
   },
@@ -10,7 +10,7 @@
     {
       "name": "time2analyze",
       "source": "./",
-      "description": "Japan EDINET disclosure MCP with specialist skills for M&A FDD bridges, J-GAAP vs IFRS normalization, and TOB/governance review."
+      "description": "Japan EDINET disclosure MCP with 7 specialist skills for M&A FDD, J-GAAP/IFRS alignment, TOB/governance, audit red flags, fundamental research, WACC/comps valuation, and disclosure navigation."
     }
   ]
 }

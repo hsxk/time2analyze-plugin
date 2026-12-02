@@ -1,8 +1,8 @@
 {
   "name": "time2analyze",
   "displayName": "Time2Analyze",
-  "version": "0.1.0",
-  "description": "Japan EDINET disclosure MCP with specialist skills for M&A financial due diligence (QoE/Net Debt/NWC), J-GAAP vs IFRS comparison, and TOB/governance review.",
+  "version": "0.2.0",
+  "description": "Japan EDINET disclosure MCP with 7 specialist skills for M&A FDD bridges, J-GAAP vs IFRS comparison, TOB/governance review, audit red flags, fundamental teardowns, WACC/comps valuation, and EDINET evidence navigation.",
   "author": {
     "name": "Time2Analyze",
     "url": "https://time2analyze.com"
