@@ -1,0 +1,41 @@
+---
+name: jp-valuation-wacc-comps
+description: Build evidence-backed Japanese company valuations—peer comparable multiples (EV/EBITDA, P/E, PBR), practical Japan WACC derivation, and DCF sensitivity analysis—using the time2analyze-edinet MCP server. Use when the user asks to value a Japanese listed company, build a peer comps table, estimate WACC from disclosed filings, or run DCF sensitivity scenarios.
+---
+
+# Japan Valuation, Practical WACC & Comparable Multiples
+
+Construct transparent, date-aligned valuation workbooks for Japanese listed companies using `time2analyze-edinet` MCP tools and `references/japan-wacc-comps-rules.md`.
+
+## Required Tool Workflow
+
+1. **Resolve the target & pull base financials**
+   - Call `resolve_entities` (stop if `ambiguous_entity`).
+   - Call `get_company_snapshot`, `get_company_financials`, and `get_financial_series` (3–5 years) to obtain revenue, EBIT, D&A, EBITDA, CFO, CapEx, interest expense, opening & closing interest-bearing debt, cash, non-operating investments, and diluted share count.
+2. **Screen & align comparable peers**
+   - Call `search_industries` / `screen_companies` to build a peer set matched by industry, business model, and scale.
+   - Call `compare_companies` and `get_industry_context` on the **same valuation date (`as_of`)**.
+   - Check each peer's accounting standard (J-GAAP vs IFRS); flag goodwill amortization or lease differences that distort EV/EBITDA or P/E.
+3. **Verify debt cost & valuation-sensitive footnotes**
+   - Call `get_disclosure` and `get_source_evidence` to verify:
+     - Interest expense and opening/closing interest-bearing debt (to compute observed effective cost of debt).
+     - Non-operating assets (idle property, cross-shareholdings) and debt-like claims (retirement deficits, lease liabilities, NCI).
+4. **Apply Japan WACC & Comps guardrails**
+   - Read `references/japan-wacc-comps-rules.md` before finalizing WACC parameters, terminal assumptions, or peer multiples.
+
+## Required Deliverables
+
+1. **Comparable Companies Table (Aligned Date)**:
+   - For each peer: Company, Accounting Standard, Valuation Date (`as_of`), EBITDA Period, Market Cap, Enterprise Value, EV/EBITDA, P/E, PBR, and Exclusion Notes.
+   - **Mandatory rule**: If a company's EBITDA is zero or negative, **leave EV/EBITDA blank (`—`)**—never display `0.0x` or negative multiples—and record the exclusion reason.
+2. **Practical WACC Build-Up**:
+   - Cost of Equity (`Rf + β × ERP`, plus any separately justified Size Risk Premium without double-counting), Observed Pre-Tax Cost of Debt (`Interest Expense ÷ Average Interest-Bearing Debt`), Effective Tax Rate, Target D/E Capital Structure, and Resulting WACC.
+3. **DCF Valuation & Sensitivity Matrix**:
+   - Explicit UFCF bridge (`Operating Profit × (1 − t) + D&A − CapEx − ΔNWC`), Terminal Value (with explicit perpetuity growth `g < WACC` or exit multiple), Business Value → Broad Firm Value (+ Non-Operating Assets) → Equity Value (− Net Debt − NCI), and a **2D Sensitivity Table** (WACC vs Terminal Growth Rate, holding other inputs fixed).
+
+## Verification Checklist (Mandatory)
+
+- **Same target, valuation date, and unit across runs**: When testing assumption changes (e.g., +1 pp revenue growth or +1 pp WACC), confirm all other inputs match and report both equity values and the difference in the same unit.
+- **No non-positive multiples**: Flag non-positive EBITDA or Net Income and leave the multiple blank with an explicit exclusion reason.
+- **No WACC double-counting**: If you add a Size Risk Premium or company-specific premium, justify it independently and confirm the same risk is not already penalized in beta or cash-flow forecasts.
+- **Keep EV definitions consistent**: Never add non-operating assets or cash already netted against debt twice in the EV-to-Equity bridge.

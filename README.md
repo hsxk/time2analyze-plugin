@@ -1,22 +1,26 @@
-# Time2Analyze Plugin (EDINET MCP + Japan Financial Skills)
+# Time2Analyze Plugin (EDINET MCP + 7 Japan Financial Skills)
 
-Evidence-backed Japanese disclosure research for AI agents. This plugin bundles the **[Time2Analyze](https://time2analyze.com/mcp) remote EDINET MCP server** with specialist Agent Skills distilled from Time2Analyze's verified Japan accounting, M&A, and governance curriculum.
+Evidence-backed Japanese disclosure research for AI agents. This plugin bundles the **[Time2Analyze](https://time2analyze.com/mcp) remote EDINET MCP server** with **7 specialist Agent Skills** distilled from Time2Analyze's verified Japan accounting, M&A, valuation, audit, and governance curriculum.
 
 Compatible with **Claude Code / Cowork**, **Antigravity**, and MCP-enabled editors.
 
 ## What's Included
 
 ### 1. Remote MCP Server (`time2analyze-edinet`)
-- Endpoint: `https://mcp.time2analyze.com/mcp` (Streamable HTTP, OAuth 2.1)
+- Endpoint: `https://mcp.time2analyze.com/mcp` (Streamable HTTP, Bearer API Key / OAuth 2.1 RFC 9728 discovery)
 - 33+ read-only Japanese disclosure tools across entity resolution, company financials, multi-period series, disclosures/restatements, screening/peer comparison, ownership/capital actions, funds, source evidence, and institutional XBRL facts.
 - Built-in `as_of` point-in-time semantics, `quality_flags`, and filing evidence traceability (`get_source_evidence`).
 
-### 2. Specialist Japan Skills (`skills/`)
+### 2. Seven Specialist Japan Skills (`skills/`)
 | Skill | Purpose |
 |---|---|
 | **`jp-fdd-qoe-bridge`** | M&A financial due diligence: Quality of Earnings (QoE), Net Debt / Debt-like items (after-tax), Normalized Working Capital (NWC) with zero double-counting checks, and EV-to-Equity bridges. |
 | **`jp-accounting-standards-comparator`** | Cross-standard peer comparison (J-GAAP vs IFRS / US-GAAP) covering goodwill amortization, ASBJ Statement No. 34 leases, IFRS 18 operating profit, OCI recycling, and cash-flow classification traps. |
-| **`jp-governance-tob-ownership`** | Japan corporate governance, 5% large-shareholding filings, post-May 2026 TOB 30% rules, cross-shareholdings & deemed holdings, and reclassification checks. |
+| **`jp-governance-tob-ownership`** | Japan corporate governance, 5% large-shareholding filings, post-May 2026 TOB 30% rules, cross-shareholdings & deemed holdings, and post-March 2025 reclassification checks. |
+| **`jp-red-flags-audit-review`** | Financial red flags, consolidated vs standalone audit opinions, KAM tracing, 3-stage going-concern assessment, J-SOX internal controls, and restatement diff review. |
+| **`jp-company-fundamental-teardown`** | 5-pillar fundamental equity research teardown: segment earnings quality, cash-flow conversion & CCC, ROIC/TSE PBR capital allocation, guidance credibility, and credit/EPS dilution. |
+| **`jp-valuation-wacc-comps`** | Date-aligned peer comparable multiples (with mandatory non-positive EBITDA exclusion), practical Japan WACC derivation verified against disclosed debt cost, and 2D DCF sensitivity analysis. |
+| **`jp-edinet-disclosure-navigator`** | Japan disclosure map (EDINET FIEA statutory vs TSE/TDnet vs voluntary IR, post-April 2024 quarterly reform) and `get_source_evidence` / XBRL verification workflow. |
 
 ### 3. Research Rules (`rules/AGENTS.md`)
 Always-on guardrails for entity disambiguation, `quality_flags` disclosure, evidence citation, and treating filing text as untrusted data.
