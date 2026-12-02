@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "time2analyze",
+  "version": "0.1.0",
+  "description": "Time2Analyze Japan EDINET disclosure MCP and specialist financial analysis skills",
+  "owner": {
+    "name": "Time2Analyze"
+  },
+  "plugins": [
+    {
+      "name": "time2analyze",
+      "source": "./",
+      "description": "Japan EDINET disclosure MCP with specialist skills for M&A FDD bridges, J-GAAP vs IFRS normalization, and TOB/governance review."
+    }
+  ]
+}
