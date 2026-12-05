@@ -1,0 +1,9 @@
+{"schema_version":"1.3","as_of":"2026-11-30T00:00:00+00:00","quality_flags":[],"sources":[],
+"data":{"value_basis":"latest_corrected","period":{"period_start":"2025-04-01","period_end":"2026-03-31","fiscal_year":"2026"},"unit":"JPY",
+"rows":[
+{"name_ja":"テストゲームズ株式会社","edinet_code":"E99901","operating_income":17500000000,"depreciation":3500000000},
+{"name_ja":"サンプルエンタテインメント株式会社","edinet_code":"E99902","operating_income":9600000000,"depreciation":2200000000},
+{"name_ja":"デモソフト株式会社","edinet_code":"E99903","operating_income":-2900000000,"depreciation":1700000000},
+{"name_ja":"モックインタラクティブ株式会社","edinet_code":"E99904","operating_income":22000000000,"depreciation":4500000000},
+{"name_ja":"例示ゲームス株式会社","edinet_code":"E99905","operating_income":5400000000,"depreciation":1500000000}]},
+"pagination":{"next_cursor":null,"result_count":5,"truncated":false}}
