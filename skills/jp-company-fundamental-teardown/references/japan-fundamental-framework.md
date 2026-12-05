@@ -19,7 +19,7 @@ Distilled from Time2Analyze `/learn` modules (`research-methodology`, `how-to-an
 ## Pillar 4: Guidance Credibility (業績予想)
 - Japanese issuers commonly publish full-year management guidance at the start of the fiscal year and revise when materiality thresholds are crossed.
 - Track whether management is **chronically conservative** (initial guidance repeatedly beaten via mid-year upward revisions) or **over-optimistic** (late-year downward revisions).
-- **Data scope**: Initial forecasts and revisions (業績予想 / 業績予想の修正) are published mainly through TSE/TDnet (Tanshin and timely disclosure), which may be outside EDINET coverage. If the tools return no forecast history, mark this pillar `Outside EDINET scope — check TDnet`, optionally use the YuHo MD&A outlook text, and never reconstruct guidance hit rates from memory.
+- **Data scope**: The Time2Analyze server does not provide company earnings guidance in this release. Initial forecasts and revisions (業績予想 / 業績予想の修正) are published mainly through TSE/TDnet (Tanshin and timely disclosure), which may be outside EDINET coverage. If the tools return no forecast history, mark this pillar `Outside EDINET scope — check TDnet`, optionally use the YuHo MD&A outlook text, and never reconstruct guidance hit rates from memory.
 
 ## Pillar 5: Credit Cushion & EPS Dilution
 - **Credit**: Check Net Debt / EBITDA, Interest Coverage (`Operating Profit / Interest Expense`), short-term debt maturity wall, and liquidity cushion.

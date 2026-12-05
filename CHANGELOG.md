@@ -16,6 +16,15 @@
 - Sources and last-verified dates added for the lease standard and the 2026-05-01 TOB / large-shareholding revisions.
 - Manifests: `license` and `keywords` added; version 0.3.0.
 
+### Aligned with the live MCP server (checked 2026-12-05)
+- All 25 tool names referenced by the skills exist on the server.
+- Entity resolution: always pass `edinet_code` after `resolve_entities`; treat tied top confidence as ambiguous even when `data.ambiguous` is false (a bare "三菱" returns four candidates at 0.8, and `get_company_financials` silently picked a fifth company).
+- Basis: values are `latest_corrected` only; as-reported / point-in-time are not available yet.
+- No share prices, market cap, consensus or guidance in this release; valuation asks the user for market inputs instead.
+- `get_source_evidence` returns filing metadata and a stable URL, not excerpts; cite stable URLs, never download links.
+- `get_company_financials` replaces `get_financial_series` in workflows; teardown uses the segment tools; industry context is a quartile bucket; JSIC vs TSE 33-sector note; period-mixing and fraction-ratio rules; tool-error recovery protocol.
+- Eval mocks now mirror the real response envelope.
+
 ### Added
 - `scripts/check_manifests.py` and a GitHub Actions workflow (`validate.yml`) running it plus `claude plugin validate`.
 - `evals/` suite: 7 trigger cases and 2 guardrail cases with a mocked MCP server.
