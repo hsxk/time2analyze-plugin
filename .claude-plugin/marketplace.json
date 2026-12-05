@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "time2analyze",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Time2Analyze Japan EDINET disclosure MCP and 7 specialist financial analysis skills",
   "owner": {
     "name": "Time2Analyze"
