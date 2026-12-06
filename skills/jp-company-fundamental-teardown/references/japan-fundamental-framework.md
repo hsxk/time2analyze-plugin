@@ -14,11 +14,12 @@ Distilled from Time2Analyze `/learn` modules (`research-methodology`, `how-to-an
 
 ## Pillar 3: ROIC & TSE Capital Allocation Discipline
 - Decompose **ROE** (`Net Margin × Asset Turnover × Financial Leverage`) and pair it with **ROIC** (`NOPAT / Invested Capital`) so leverage or excess cash does not mask weak core returns.
-- For TSE Prime / Standard issuers trading near or below **PBR 1.0x**, check disclosures on **"Action to Implement Management That Is Conscious of Cost of Capital and Stock Price"** (资本成本与股价意识经营): target ROE/ROIC, cash deployment, cross-shareholding reduction, dividend policy (payout ratio / DOE), and share buybacks + cancellations.
+- For TSE Prime / Standard issuers trading near or below **PBR 1.0x**, check disclosures on **"Action to Implement Management That Is Conscious of Cost of Capital and Stock Price"** (資本コストや株価を意識した経営): target ROE/ROIC, cash deployment, cross-shareholding reduction, dividend policy (payout ratio / DOE), and share buybacks + cancellations.
 
 ## Pillar 4: Guidance Credibility (業績予想)
 - Japanese issuers commonly publish full-year management guidance at the start of the fiscal year and revise when materiality thresholds are crossed.
 - Track whether management is **chronically conservative** (initial guidance repeatedly beaten via mid-year upward revisions) or **over-optimistic** (late-year downward revisions).
+- **Data scope**: The Time2Analyze server does not provide company earnings guidance in this release. Initial forecasts and revisions (業績予想 / 業績予想の修正) are published mainly through TSE/TDnet (Tanshin and timely disclosure), which may be outside EDINET coverage. If the tools return no forecast history, mark this pillar `Outside EDINET scope — check TDnet`, optionally use the YuHo MD&A outlook text, and never reconstruct guidance hit rates from memory.
 
 ## Pillar 5: Credit Cushion & EPS Dilution
 - **Credit**: Check Net Debt / EBITDA, Interest Coverage (`Operating Profit / Interest Expense`), short-term debt maturity wall, and liquidity cushion.
