@@ -1,13 +1,15 @@
 {
   "name": "time2analyze",
   "displayName": "Time2Analyze",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Japan EDINET disclosure MCP with 7 specialist skills for M&A FDD bridges, J-GAAP vs IFRS comparison, TOB/governance review, audit red flags, fundamental teardowns, WACC/comps valuation, and EDINET evidence navigation.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Time2Analyze",
     "url": "https://time2analyze.com"
   },
+  "license": "Apache-2.0",
+  "keywords": ["japan", "edinet", "disclosure", "financial-analysis", "due-diligence", "valuation", "governance", "j-gaap", "ifrs", "mcp"],
   "homepage": "https://time2analyze.com/mcp",
   "repository": {
     "type": "git",

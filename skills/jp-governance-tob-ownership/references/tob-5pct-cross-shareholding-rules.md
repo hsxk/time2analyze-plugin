@@ -34,3 +34,9 @@ Distilled from Time2Analyze `/learn` modules (`tob-large-shareholding`, `cross-s
   1. **ROE Fallacy**: Policy holdings / Net Assets (e.g., 20%) is a **capital exposure indicator**, not a 20% ROE reduction. Selling shares at carrying value and holding cash leaves Net Assets unchanged; evaluate proceeds use (buybacks, dividends, reinvestment) and tax separately.
   2. **QoE Distortion**: Under J-GAAP, unwinding cross-shareholdings can create one-off extraordinary or non-operating disposal gains. Reconcile the securities note, disposal gain/loss, and cash flow statement before assessing recurring earnings.
   3. **Reciprocal Holdings (持ち合い)**: Check the "whether the counterparty holds the filing company's shares" column as a signal of stable-shareholder alignment, then verify against actual shareholder meeting voting results (臨時報告書).
+
+## Sources & Review Status
+- Last verified: 2026-12-05 — 2026-05-01 application date of the revised TOB and large-shareholding regimes; removal of spouses from deemed joint holders; addition of interlocking-director and financing relationships; cash-settled derivative coverage.
+- FSA staff commentary (週刊経営財務 No. 3725, 2025-10-27): https://www.fsa.go.jp/frtc/kikou/2025/20251027_keieizaimu.pdf
+- Daiwa Institute of Research summary (2025-10-07): https://www.dir.co.jp/report/research/law-research/securities/20251007_025340.html
+- Other items (cross-shareholding name thresholds, FSA Q&A references) have not yet been re-checked in this pass.

@@ -1,6 +1,6 @@
 # Japan WACC, DCF & Comparable Multiples Guardrails
 
-Distilled from Time2Analyze `/learn` modules (`valuation`, `wacc-practical`, `three-statement-model`, `net-debt`) and practice verification rules (`featureBridges.ts`).
+Distilled from Time2Analyze `/learn` modules (`valuation`, `wacc-practical`, `three-statement-model`, `net-debt`) and Time2Analyze practice verification rules.
 
 ## 1. Practical WACC Derivation in Japan
 - **Discount rate ≠ WACC**: WACC is specifically for discounting **Unlevered Free Cash Flow (UFCF)** to arrive at Operating Business Value.

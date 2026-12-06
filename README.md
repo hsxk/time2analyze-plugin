@@ -23,7 +23,13 @@ Compatible with **Claude Code / Cowork**, **Antigravity**, and MCP-enabled edito
 | **`jp-edinet-disclosure-navigator`** | Japan disclosure map (EDINET FIEA statutory vs TSE/TDnet vs voluntary IR, post-April 2024 quarterly reform) and `get_source_evidence` / XBRL verification workflow. |
 
 ### 3. Research Rules (`rules/AGENTS.md`)
-Always-on guardrails for entity disambiguation, `quality_flags` disclosure, evidence citation, and treating filing text as untrusted data.
+Guardrails for entity disambiguation, `quality_flags` disclosure, evidence citation, output language, and treating filing text as untrusted data.
+
+- **Claude Code**: injected at the start of every session by the plugin's `SessionStart` hook (`hooks/hooks.json`). Claude Code does not load a `rules/` folder on its own.
+- **Every skill** also carries a short "Core Guardrails" section, so the minimum rules apply even in clients that do not run plugin hooks.
+
+### Data scope note
+The MCP server covers EDINET (FIEA statutory filings). Management forecasts and forecast revisions (業績予想 / 業績予想の修正) and Q1/Q3 Tanshin are published mainly through TSE/TDnet; where those are not returned, the skills label the gap as outside EDINET scope rather than estimating it.
 
 ## Installation
 
@@ -44,6 +50,21 @@ Clone or symlink this repository into your Antigravity plugins directory:
 git clone https://github.com/hsxk/time2analyze-plugin.git ~/.gemini/config/plugins/time2analyze
 ```
 The plugin loads automatically on your next turn.
+
+## Development
+
+```bash
+python3 scripts/check_manifests.py   # manifests in sync, skill frontmatter, reference paths
+claude plugin validate .             # Claude Code schema checks
+claude plugin eval .                 # behaviour evals (uses model calls on your account)
+```
+
+`plugin.json` / `mcp_config.json` (Antigravity) and `.claude-plugin/plugin.json` / `.mcp.json` (Claude Code) are kept in sync by `scripts/check_manifests.py`, which CI runs on every pull request.
+
+### Evals (`evals/`)
+- `trigger-*`: Japanese and Chinese prompts that should activate each skill (`tool_used: Skill` graders).
+- `guard-*`: guardrail checks — stopping on `ambiguous_entity`, and excluding non-positive EBITDA from multiples.
+- MCP calls are answered by mocks in `evals/mocks/time2analyze-edinet/`, so evals never hit the production server. Save a real `tools/list` response as `evals/mocks/time2analyze-edinet/_tools.json` to give the mocks the real tool schemas.
 
 ## Works Well With
 For general global financial modeling (generic `/dcf`, `/comps`, `/lbo`, IC memos), you can pair this plugin with Anthropic's open-source [`anthropics/financial-services`](https://github.com/anthropics/financial-services) plugins while using **Time2Analyze** as your Japan EDINET disclosure source and Japan-specific rule layer.
