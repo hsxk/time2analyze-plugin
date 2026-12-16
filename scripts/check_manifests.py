@@ -49,10 +49,31 @@ for d in skill_dirs:
         if not (d / ref).exists():
             errors.append(f"{d.name}: referenced file {ref} not found")
 
+WORD_NUMBERS = {
+    "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
+    "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
+}
 readme = (root / "README.md").read_text(encoding="utf-8")
-m = re.search(r"(\d+) Specialist Japan Skills", readme)
-if m and int(m.group(1)) != len(skill_dirs):
-    errors.append(f"README says {m.group(1)} skills but skills/ has {len(skill_dirs)}")
+m = re.search(r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+Specialist Japan Skills", readme, re.I)
+if not m:
+    errors.append("README.md missing '<N> Specialist Japan Skills' heading")
+else:
+    raw_count = m.group(1).lower()
+    declared = int(raw_count) if raw_count.isdigit() else WORD_NUMBERS[raw_count]
+    if declared != len(skill_dirs):
+        errors.append(f"README says {declared} skills but skills/ has {len(skill_dirs)}")
+
+server_mock = root / "evals/mocks/time2analyze-edinet/_server.md"
+if server_mock.exists():
+    sm_text = server_mock.read_text(encoding="utf-8")
+    tm = re.search(r"^tools:\s*\[([^\]]+)\]", sm_text, re.M)
+    if tm:
+        mock_tools = {t.strip() for t in tm.group(1).split(",") if t.strip()}
+        for d in skill_dirs:
+            text = (d / "SKILL.md").read_text(encoding="utf-8")
+            for tool in re.findall(r"`((?:get|search|list|compare|screen|resolve|lookup|explain)_[a-z0-9_]+)`", text):
+                if tool not in mock_tools:
+                    errors.append(f"{d.name}: references tool '{tool}' missing from _server.md mock")
 
 if errors:
     print("\n".join(f"ERROR: {e}" for e in errors))
