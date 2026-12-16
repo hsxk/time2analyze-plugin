@@ -7,9 +7,10 @@ Compatible with **Claude Code / Cowork**, **Antigravity**, and MCP-enabled edito
 ## What's Included
 
 ### 1. Remote MCP Server (`time2analyze-edinet`)
-- Endpoint: `https://mcp.time2analyze.com/mcp` (Streamable HTTP, Bearer API Key / OAuth 2.1 RFC 9728 discovery)
-- 33+ read-only Japanese disclosure tools across entity resolution, company financials, multi-period series, disclosures/restatements, screening/peer comparison, ownership/capital actions, funds, source evidence, and institutional XBRL facts.
-- Built-in `as_of` point-in-time semantics, `quality_flags`, and filing evidence traceability (`get_source_evidence`).
+- Endpoint: `https://mcp.time2analyze.com/mcp` (Streamable HTTP, Bearer API Key `dsmcp_*` or OAuth 2.1 RFC 9728 discovery)
+- 42+ read-only disclosure tools across JP EDINET & US SEC entity resolution, company financials, multi-period series, disclosures/restatements, screening/peer comparison, ownership/capital actions, major customers, filing narratives, insider/governance, valuation market inputs (JGB/US Treasury yields, Damodaran ERP/betas, FX), funds, and institutional XBRL facts.
+- Built-in `as_of` point-in-time semantics, `quality_flags`, and filing evidence traceability (`get_disclosure`).
+- **Authentication**: Generate a `dsmcp_*` API key at [time2analyze.com/mcp](https://time2analyze.com/mcp) and pass `Authorization: Bearer dsmcp_...` in clients that do not run interactive OAuth 2.1 discovery.
 
 ### 2. Seven Specialist Japan Skills (`skills/`)
 | Skill | Purpose |
