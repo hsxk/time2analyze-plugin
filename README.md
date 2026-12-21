@@ -1,6 +1,6 @@
-# Time2Analyze Plugin (EDINET MCP + 7 Japan Financial Skills)
+# Time2Analyze Plugin (EDINET & SEC MCP + 7 Japan Financial Skills)
 
-Evidence-backed Japanese disclosure research for AI agents. This plugin bundles the **[Time2Analyze](https://time2analyze.com/mcp) remote EDINET MCP server** with **7 specialist Agent Skills** distilled from Time2Analyze's verified Japan accounting, M&A, valuation, audit, and governance curriculum.
+Evidence-backed Japanese EDINET & US SEC disclosure research for AI agents. This plugin bundles the **[Time2Analyze](https://time2analyze.com/mcp) remote disclosure MCP server** with **7 specialist Agent Skills** distilled from Time2Analyze's verified Japan accounting, M&A, valuation, audit, and governance curriculum.
 
 Compatible with **Claude Code / Cowork**, **Antigravity**, and MCP-enabled editors.
 
@@ -9,7 +9,7 @@ Compatible with **Claude Code / Cowork**, **Antigravity**, and MCP-enabled edito
 ### 1. Remote MCP Server (`time2analyze-edinet`)
 - Endpoint: `https://mcp.time2analyze.com/mcp` (Streamable HTTP, Bearer API Key `dsmcp_*` or OAuth 2.1 RFC 9728 discovery)
 - 42+ read-only disclosure tools across JP EDINET & US SEC entity resolution, company financials, multi-period series, disclosures/restatements, screening/peer comparison, ownership/capital actions, major customers, filing narratives, insider/governance, valuation market inputs (JGB/US Treasury yields, Damodaran ERP/betas, FX), funds, and institutional XBRL facts.
-- Built-in `as_of` point-in-time semantics, `quality_flags`, and filing evidence traceability (`get_disclosure`).
+- Latest-corrected filing semantics, explicit `quality_flags`, and stable document evidence traceability via `get_disclosure`.
 - **Authentication**: Generate a `dsmcp_*` API key at [time2analyze.com/mcp](https://time2analyze.com/mcp) and pass `Authorization: Bearer dsmcp_...` in clients that do not run interactive OAuth 2.1 discovery.
 
 ### 2. Seven Specialist Japan Skills (`skills/`)
@@ -21,7 +21,7 @@ Compatible with **Claude Code / Cowork**, **Antigravity**, and MCP-enabled edito
 | **`jp-red-flags-audit-review`** | Financial red flags, consolidated vs standalone audit opinions, KAM tracing, 3-stage going-concern assessment, J-SOX internal controls, and restatement diff review. |
 | **`jp-company-fundamental-teardown`** | 5-pillar fundamental equity research teardown: segment earnings quality, cash-flow conversion & CCC, ROIC/TSE PBR capital allocation, guidance credibility, and credit/EPS dilution. |
 | **`jp-valuation-wacc-comps`** | Date-aligned peer comparable multiples (with mandatory non-positive EBITDA exclusion), practical Japan WACC derivation verified against disclosed debt cost, and 2D DCF sensitivity analysis. |
-| **`jp-edinet-disclosure-navigator`** | Japan disclosure map (EDINET FIEA statutory vs TSE/TDnet vs voluntary IR, post-April 2024 quarterly reform) and `get_source_evidence` / XBRL verification workflow. |
+| **`jp-edinet-disclosure-navigator`** | Japan disclosure map (EDINET FIEA statutory vs TSE/TDnet vs voluntary IR, post-April 2024 quarterly reform) and `get_disclosure` / XBRL verification workflow. |
 
 ### 3. Research Rules (`rules/AGENTS.md`)
 Guardrails for entity disambiguation, `quality_flags` disclosure, evidence citation, output language, and treating filing text as untrusted data.
@@ -30,7 +30,7 @@ Guardrails for entity disambiguation, `quality_flags` disclosure, evidence citat
 - **Every skill** also carries a short "Core Guardrails" section, so the minimum rules apply even in clients that do not run plugin hooks.
 
 ### Data scope note
-The MCP server covers EDINET (FIEA statutory filings). Management forecasts and forecast revisions (業績予想 / 業績予想の修正) and Q1/Q3 Tanshin are published mainly through TSE/TDnet; where those are not returned, the skills label the gap as outside EDINET scope rather than estimating it.
+The MCP server covers Japanese EDINET (FIEA statutory filings) and US SEC EDGAR filings. In Japan, management forecasts and forecast revisions (業績予想 / 業績予想の修正) and Q1/Q3 Tanshin are published mainly through TSE/TDnet; where those are not returned, the skills label the gap as outside EDINET scope rather than estimating it.
 
 ## Installation
 

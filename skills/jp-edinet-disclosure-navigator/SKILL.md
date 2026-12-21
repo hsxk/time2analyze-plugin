@@ -30,7 +30,7 @@ Canonical rules live in `rules/AGENTS.md` (injected at session start by the plug
    - Call `get_disclosure` to inspect filing structure and relevant sections.
    - If an amendment/correction exists, call `get_restatement_diff` to inspect what changed rather than silently using one version.
 3. **Verify exact evidence & XBRL facts**
-   - Call `get_source_evidence` for each cited filing to obtain its document title, period, filed date, amendment chain, and stable document URL (`https://time2analyze.com/documents/<id>`). It does not return page excerpts: quote filed text from `get_disclosure` where needed, and never cite a download link (they expire within minutes).
+   - Use `get_disclosure` for each cited filing to obtain its document title, period, filed date, amendment chain, risk flags, and stable document URL (`https://time2analyze.com/documents/<id>`). Never call `get_source_evidence` redundantly for the same `document_id`, and never cite a download link (they expire within minutes).
    - For institutional users who explicitly need XBRL-level verification, use `lookup_xbrl_facts`, `get_document_fact_table`, `search_xbrl_taxonomy`, `get_xbrl_statement_blocks`, or `explain_xbrl_concept`.
 4. **Apply Japan disclosure-regime rules**
    - Read `references/japan-disclosure-map.md` before choosing between Annual Reports (YuHo), Semi-Annual Reports, Earnings Releases (Tanshin), Extraordinary Reports, or holder/bidder filings.
@@ -38,7 +38,7 @@ Canonical rules live in `rules/AGENTS.md` (injected at session start by the plug
 ## Required Deliverables
 
 1. **Filing Route & Document Selection**: Which Japanese disclosure document answers the question (and why), plus its statutory basis (FIEA/EDINET vs TSE/TDnet vs Voluntary IR) and audit/assurance status.
-2. **Verified Findings Table**: Fact / Metric, Disclosed Value & Unit, Period End Date, Filing Type & Filed Date, `as_of` / Amendment Status, and Source Link (`get_source_evidence`).
+2. **Verified Findings Table**: Fact / Metric, Disclosed Value & Unit, Period End Date, Filing Type & Filed Date, Amendment Status, and Source Link (`get_disclosure` `stable_url`).
 3. **Scope & Quality Notes**: Explicit disclosure of any `quality_flags` (`partial_result`, `corrected_source`, `no_data`, `bounded_scan`) and any items outside EDINET scope (e.g., voluntary IR decks or exchange-only disclosures).
 
 ## Verification Checklist (Mandatory)

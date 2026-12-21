@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-12-21
+
+### Changed
+- Aligned all 7 specialist skills, research rules, and manifests with `edinet-mcp v0.5.2` (42+ tools across JP EDINET & US SEC EDGAR, OAuth 2.1 RFC 9728 discovery + `dsmcp_*` Bearer API key).
+- Updated `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `README.md` descriptions and keywords to reflect dual-market JP EDINET + US SEC coverage.
+- Unified evidence verification guidance on `get_disclosure` (`stable_url`) across `README.md` and `jp-edinet-disclosure-navigator`, removing stale `get_source_evidence` and `as_of` references.
+
 ## 0.3.0 — 2026-12-05
 
 ### Fixed
