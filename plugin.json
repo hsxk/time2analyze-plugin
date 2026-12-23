@@ -17,7 +17,7 @@
   },
   "suggestedPrompts": [
     "Build a Japan FDD QoE, Net Debt, and normalized working capital bridge for Toyota using latest EDINET filings",
-    "Compare Sony (IFRS) and Nintendo (J-GAAP) operating margins and cash flows on an aligned accounting basis",
+    "Compare Sony (JP IFRS) and Apple (US SEC) operating margins, segments, and cash flows on an aligned FX and accounting basis",
     "Screen a Japanese listed company for audit KAM risks, going-concern flags, and restatement diffs"
   ]
 }
