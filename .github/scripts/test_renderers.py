@@ -98,12 +98,8 @@ VALUATION_SAMPLE = {
             "balance_sheet_date": "2026-03-31",
             "flow_period_end": "2026-03-31",
             "period_mismatch_warning": False,
-            "cash_and_equivalents": 25e9,
-            "total_debt": 15e9,
-            "non_controlling_interest": 1e9,
-            "preferred_stock": 0,
-            "non_operating_investments": 2e9,
-            "diluted_shares": 100000000,
+            "cash_and_equivalents": {"value": 25e9, "period_end": "2026-03-31"},
+            "total_debt": {"value": 15e9, "period_end": "2026-03-31"},
         },
         "peer_comps": {
             "peers": [
