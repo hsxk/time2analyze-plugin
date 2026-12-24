@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import pathlib
 import subprocess
 import sys
@@ -16,28 +17,30 @@ DECK_SAMPLE = {
     "data": {
         "company": {
             "name": "Example Corp",
-            "edinet_code": "E00001",
+            "canonical_id": "E00001",
             "ticker": "1234.T",
-            "market": "JP EDINET",
+            "market": "JP",
             "accounting_standard": "IFRS",
             "currency": "JPY",
-            "latest_fy_end": "2026-03-31",
+            "fiscal_year_end": "2026-03-31",
         },
         "headline_kpis": [
-            {"label": "Revenue", "value": 100000000000, "unit": "JPY", "yoy_change": 0.085, "period_end": "2026-03-31"},
-            {"label": "Operating Income", "value": 12000000000, "unit": "JPY", "yoy_change": 0.12, "period_end": "2026-03-31"},
+            {"label": "Revenue", "value": 100e9, "unit": "JPY", "yoy_change": 0.085, "period_end": "2026-03-31"},
+            {"label": "Operating Income", "value": 12e9, "unit": "JPY", "yoy_change": 0.12, "period_end": "2026-03-31"},
+            {"label": "Operating Margin", "value": 0.12, "unit": "ratio", "period_end": "2026-03-31"},
+            {"label": "ROE", "value": 0.11, "unit": "ratio", "period_end": "2026-03-31"},
         ],
-        "financial_trends": [
-            {"period_end": "2024-03-31", "revenue": 85e9, "operating_income": 9e9, "operating_margin": 0.106, "roe": 0.09, "operating_cf": 11e9, "fcf": 7e9},
-            {"period_end": "2025-03-31", "revenue": 92e9, "operating_income": 10.7e9, "operating_margin": 0.116, "roe": 0.10, "operating_cf": 12.5e9, "fcf": 8.2e9},
-            {"period_end": "2026-03-31", "revenue": 100e9, "operating_income": 12e9, "operating_margin": 0.12, "roe": 0.11, "operating_cf": 14e9, "fcf": 9.5e9},
-        ],
-        "suggested_slide_plan": [
-            {"kind": "cover", "title": "Example Corp"},
-            {"kind": "executive_summary", "title": "Executive Summary"},
-            {"kind": "financial_trends", "title": "Financial Trends"},
-            {"kind": "sources", "title": "Sources & Omissions"},
-        ],
+        "financial_trends": {
+            "periods": ["2024-03-31", "2025-03-31", "2026-03-31"],
+            "series": {
+                "net_sales": [85e9, 92e9, 100e9],
+                "operating_income": [9e9, 10.7e9, 12e9],
+                "operating_margin": [0.106, 0.116, 0.12],
+                "roe": [0.09, 0.10, 0.11],
+                "operating_cf": [11e9, 12.5e9, 14e9],
+                "free_cash_flow": [7e9, 8.2e9, 9.5e9],
+            },
+        },
         "omissions": [{"section": "peers", "reason": "No peer_codes supplied"}],
     },
     "quality_flags": [],
@@ -52,27 +55,44 @@ DECK_SAMPLE = {
 
 VALUATION_SAMPLE = {
     "data": {
-        "company": {
+        "target": {
             "name": "Example Corp",
-            "edinet_code": "E00001",
+            "canonical_id": "E00001",
+            "market": "JP",
             "currency": "JPY",
             "accounting_standard": "IFRS",
+            "latest_fy_end": "2026-03-31",
+            "latest_bs_date": "2026-03-31",
+        },
+        "historical_drivers": {
+            "periods": ["2024-03-31", "2025-03-31", "2026-03-31"],
+            "series": {
+                "net_sales": [85e9, 92e9, 100e9],
+                "operating_income": [9e9, 10.7e9, 12e9],
+                "depreciation_and_amortization": [3.2e9, 3.6e9, 4.0e9],
+                "operating_cf": [11e9, 12.5e9, 14e9],
+                "free_cash_flow": [7e9, 8.2e9, 9.5e9],
+                "capex": [4.0e9, 4.3e9, 4.5e9],
+                "interest_expense": [0.32e9, 0.30e9, 0.27e9],
+                "cash_and_equivalents": [20e9, 22e9, 25e9],
+                "total_debt": [17e9, 16e9, 15e9],
+                "equity": [65e9, 70e9, 78e9],
+            },
         },
         "dcf_seeds": {
-            "revenue_cagr_3y": 0.08,
-            "avg_ebit_margin": 0.12,
-            "avg_da_pct_revenue": 0.04,
-            "avg_capex_pct_revenue": 0.05,
-            "avg_nwc_pct_revenue": 0.06,
-            "effective_tax_rate": 0.30,
-            "terminal_growth": None,
+            "revenue_growth_cagr": 0.084,
+            "ebit_margin_median": 0.116,
+            "da_margin_median": 0.039,
+            "capex_margin_median": 0.046,
+            "nwc_margin_median": None,
+            "history_basis": "3-year historical median",
         },
         "wacc_market_inputs": {
             "risk_free_10y": 0.012,
             "equity_risk_premium": 0.055,
-            "unlevered_beta": 0.95,
+            "bottom_up_levered_beta": 0.95,
             "observed_pre_tax_cost_of_debt": 0.018,
-            "target_debt_weight": None,
+            "latest_equity_price": None,
         },
         "ev_to_equity_bridge": {
             "balance_sheet_date": "2026-03-31",
@@ -85,17 +105,16 @@ VALUATION_SAMPLE = {
             "non_operating_investments": 2e9,
             "diluted_shares": 100000000,
         },
-        "historical_drivers": [
-            {"period_end": "2025-03-31", "revenue": 92e9, "ebit": 10.7e9, "da": 3.6e9, "ebitda": 14.3e9, "ocf": 12.5e9, "fcf": 8.2e9, "capex": 4.3e9, "nwc": 5.5e9, "interest_expense": 0.3e9, "cash": 22e9, "total_debt": 16e9, "equity": 70e9, "eps": 75.0},
-            {"period_end": "2026-03-31", "revenue": 100e9, "ebit": 12.0e9, "da": 4.0e9, "ebitda": 16.0e9, "ocf": 14.0e9, "fcf": 9.5e9, "capex": 4.5e9, "nwc": 6.0e9, "interest_expense": 0.27e9, "cash": 25e9, "total_debt": 15e9, "equity": 78e9, "eps": 84.0},
-        ],
         "peer_comps": {
             "peers": [
                 {"name": "Peer A", "accounting_standard": "IFRS", "currency": "JPY", "period_end": "2026-03-31", "revenue": 120e9, "ebitda": 18e9, "net_income": 9e9, "market_cap": None, "net_debt": 5e9},
                 {"name": "Peer B", "accounting_standard": "J-GAAP", "currency": "JPY", "period_end": "2026-03-31", "revenue": 50e9, "ebitda": -2e9, "net_income": -3e9, "market_cap": None, "net_debt": 4e9, "exclusion_reason": "Negative EBITDA"},
             ]
         },
-        "analyst_inputs_required": ["terminal_growth", "target_debt_weight"],
+        "analyst_inputs_required": [
+            {"field": "terminal_growth", "value": None, "reason": "not_in_filings_analyst_judgment_required"},
+            {"field": "normalized_cash_tax_rate", "value": None, "reason": "verify_statutory_or_normalized_effective_tax_rate"},
+        ],
     },
     "quality_flags": [],
     "sources": [
@@ -109,7 +128,6 @@ VALUATION_SAMPLE = {
 
 
 def main() -> int:
-    import json
     from openpyxl import load_workbook
     from pptx import Presentation
 
@@ -122,7 +140,7 @@ def main() -> int:
             out_pptx = td / f"deck_{lang}.pptx"
             subprocess.run([sys.executable, str(DECK_SCRIPT), str(deck_json), str(out_pptx), "--lang", lang], check=True)
             prs = Presentation(str(out_pptx))
-            assert len(prs.slides) >= 3, f"Expected >= 3 slides for {lang}, got {len(prs.slides)}"
+            assert len(prs.slides) >= 4, f"Expected >= 4 slides for {lang}, got {len(prs.slides)}"
 
         val_json = td / "val.json"
         val_json.write_text(json.dumps(VALUATION_SAMPLE), encoding="utf-8")
@@ -131,6 +149,10 @@ def main() -> int:
         wb = load_workbook(str(out_xlsx), data_only=False)
         expected_sheets = ["Assumptions", "Historical", "WACC", "DCF", "Bridge", "Sensitivity", "PeerComps", "Checks", "Sources"]
         assert wb.sheetnames == expected_sheets, f"Unexpected sheets: {wb.sheetnames}"
+        # Verify blank analyst inputs stay None (never defaulted to 0)
+        ws_a = wb["Assumptions"]
+        assert ws_a["B11"].value is None, "Normalized Cash Tax Rate must stay blank"
+        assert ws_a["B12"].value is None, "Terminal Growth Rate must stay blank"
         formula_count = sum(
             1
             for ws in wb.worksheets

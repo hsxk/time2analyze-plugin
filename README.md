@@ -1,10 +1,17 @@
 # Time2Analyze Plugin
 
-Pull **Japanese EDINET** and **US SEC EDGAR** statutory filings directly into **Claude Code / Cowork** and **Antigravity** — then turn them into editable `.pptx` company decks, live-formula `.xlsx` DCF/Comps models, or source-cited Japan M&A and accounting reviews.
+[![Validate](https://github.com/hsxk/time2analyze-plugin/actions/workflows/validate.yml/badge.svg)](https://github.com/hsxk/time2analyze-plugin/actions/workflows/validate.yml)
+[![MCP Health](https://github.com/hsxk/time2analyze-plugin/actions/workflows/mcp-health.yml/badge.svg)](https://github.com/hsxk/time2analyze-plugin/actions/workflows/mcp-health.yml)
+[![Claude Directory](https://img.shields.io/badge/Claude%20Directory-Live-102342)](https://claude.ai/directory/time2analyze)
+
+Pull **Japanese EDINET** and **US SEC EDGAR** statutory filings directly into **Claude (Web / Desktop / Cowork / Code)** and **Antigravity** — then turn them into editable `.pptx` company decks, live-formula `.xlsx` DCF/Comps models, or source-cited Japan M&A and accounting reviews.
 
 ## Quick Start
 
-### Claude Code / Cowork
+### Claude Official Directory (Recommended — Web, Desktop, Cowork & Code)
+Install directly from the official Anthropic Claude Directory: **[claude.ai/directory/time2analyze](https://claude.ai/directory/time2analyze)** (one-click OAuth 2.1 connect + auto-updates).
+
+### Claude Code CLI (Direct GitHub Marketplace)
 ```bash
 claude plugin marketplace add hsxk/time2analyze-plugin
 claude plugin install time2analyze@time2analyze
