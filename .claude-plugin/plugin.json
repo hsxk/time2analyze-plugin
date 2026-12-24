@@ -2,7 +2,7 @@
   "name": "time2analyze",
   "displayName": "Time2Analyze",
   "version": "0.4.0",
-  "description": "JP EDINET & US SEC disclosure MCP with 9 specialist & deliverable skills: M&A FDD bridges, J-GAAP/IFRS/US-GAAP comparison, TOB/governance, audit red flags, fundamental teardowns, WACC/comps valuation, disclosure navigation, editable PPTX company decks, and live-formula Excel financial models.",
+  "description": "Japanese EDINET & US SEC filings for AI agents — generate editable PPTX company decks, live-formula DCF/Comps Excel models, and source-cited Japan M&A, accounting, and governance analysis.",
   "author": {
     "name": "Time2Analyze",
     "url": "https://time2analyze.com"
@@ -10,5 +10,8 @@
   "license": "Apache-2.0",
   "keywords": ["japan", "edinet", "us-sec", "edgar", "disclosure", "financial-analysis", "due-diligence", "valuation", "governance", "j-gaap", "ifrs", "us-gaap", "pptx", "excel", "financial-model", "pitch-deck", "mcp"],
   "homepage": "https://time2analyze.com/mcp",
-  "repository": "https://github.com/hsxk/time2analyze-plugin"
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hsxk/time2analyze-plugin"
+  }
 }
