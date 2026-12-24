@@ -54,13 +54,20 @@ git clone https://github.com/hsxk/time2analyze-plugin.git ~/.gemini/config/plugi
 ```
 The plugin loads automatically on your next turn.
 
-## Development
+### Upgrading
+- **Claude Code / Cowork**: `claude plugin update time2analyze@time2analyze`
+- **Antigravity**: `git -C ~/.gemini/config/plugins/time2analyze pull`
+- The `SessionStart` hook (`scripts/session_start.sh`) performs a lightweight 24h-cached version check (1.5s timeout, silent offline) and surfaces an upgrade notice when a newer release is published. Set `TIME2ANALYZE_NO_UPDATE_CHECK=1` to disable it.
+
+## Development & Automated Release
 
 ```bash
 python3 scripts/check_manifests.py   # manifests in sync, skill frontmatter, reference paths
 claude plugin validate .             # Claude Code schema checks
 claude plugin eval .                 # behaviour evals (uses model calls on your account)
 ```
+
+- **Automated Release & Claude Marketplace Publishing (`.github/workflows/release.yml`)**: Run the **release** workflow from GitHub Actions (`patch` / `minor` / `major` or explicit version, with optional `dry_run`) — or push a `vX.Y.Z` tag. The workflow validates manifests and Claude Code schema, bumps `plugin.json` / `.claude-plugin/plugin.json` / `.claude-plugin/marketplace.json` + `CHANGELOG.md`, packages `time2analyze-plugin-vX.Y.Z.zip`, pushes the tag, and publishes a GitHub Release so both Claude Code Marketplace and the `SessionStart` upgrade notifier immediately detect the new version.
 
 `plugin.json` / `mcp_config.json` (Antigravity) and `.claude-plugin/plugin.json` / `.mcp.json` (Claude Code) are kept in sync by `scripts/check_manifests.py`, which CI runs on every pull request.
 
