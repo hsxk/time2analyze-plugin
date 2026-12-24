@@ -74,11 +74,14 @@ jobs:
       - name: Validate manifests, skills, and Claude Code plugin schema
         run: |
           python3 .github/scripts/check_manifests.py
+          python3 .github/scripts/sync_directory_plugin.py --check
           claude plugin validate . --profile directory --strict
           claude plugin validate ./directory-plugin --profile directory --strict
           python3 -m py_compile \
             .github/scripts/bump_version.py \
             .github/scripts/check_manifests.py \
+            .github/scripts/sync_directory_plugin.py \
+            .github/scripts/test_renderers.py \
             skills/company-deck-builder/scripts/render_deck.py \
             skills/financial-model-excel-builder/scripts/render_valuation_xlsx.py
 

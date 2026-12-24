@@ -47,7 +47,11 @@ Anthropic's official directory applies stricter rules to **non-Verified organiza
 
 Whenever you update skills, manifests, or release a new version:
 
-1. **Sync skill edits** between root `skills/<name>/` and `directory-plugin/skills/<name>/` (keeping `directory-plugin/` free of `scripts/*.py`, `.sh`, and `.svg` files).
+1. **Sync skill edits** between root `skills/<name>/` and `directory-plugin/skills/<name>/` with one command:
+   ```bash
+   python3 .github/scripts/sync_directory_plugin.py --write
+   ```
+   (CI runs `--check` on every PR and push to `main` so `directory-plugin/` can never drift out of sync.)
 2. **Bump version** using `.github/scripts/bump_version.py` (automatically updates `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, `directory-plugin/.claude-plugin/plugin.json`, and `CHANGELOG.md`).
 3. **Validate locally before pushing**:
    ```bash

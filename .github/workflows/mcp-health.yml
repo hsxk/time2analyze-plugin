@@ -1,0 +1,49 @@
+name: mcp-health
+
+on:
+  schedule:
+    # Daily at 00:00 UTC (09:00 JST)
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check MCP health, OAuth 2.1 discovery, and legal URLs
+        run: |
+          set -euo pipefail
+
+          echo "=== 1. /health ==="
+          HEALTH=$(curl -fsS --max-time 15 https://mcp.time2analyze.com/health)
+          echo "$HEALTH"
+          echo "$HEALTH" | grep -q '"status":"ok"'
+
+          echo "=== 2. RFC 9728 OAuth Protected Resource Metadata ==="
+          PRM=$(curl -fsS --max-time 15 https://mcp.time2analyze.com/.well-known/oauth-protected-resource/mcp)
+          echo "$PRM"
+          echo "$PRM" | grep -q '"resource":"https://mcp.time2analyze.com/mcp"'
+          echo "$PRM" | grep -q 'time2analyze.com'
+
+          echo "=== 3. OAuth Authorization Server Metadata ==="
+          ASM=$(curl -fsS --max-time 15 https://time2analyze.com/.well-known/oauth-authorization-server)
+          echo "$ASM"
+          echo "$ASM" | grep -q '"authorization_endpoint"'
+          echo "$ASM" | grep -q '"token_endpoint"'
+
+          echo "=== 4. Unauthenticated POST /mcp returns 401 + WWW-Authenticate ==="
+          HEADERS=$(curl -sS --max-time 15 -D - -o /dev/null -X POST https://mcp.time2analyze.com/mcp \
+            -H "Content-Type: application/json" \
+            -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}')
+          echo "$HEADERS" | head -n 10
+          echo "$HEADERS" | grep -qiE '^HTTP/[0-9.]+ 401'
+          echo "$HEADERS" | grep -qi 'www-authenticate:.*oauth-protected-resource'
+
+          echo "=== 5. Privacy Policy & Terms of Service ==="
+          for url in https://time2analyze.com/privacy https://time2analyze.com/terms https://time2analyze.com/mcp; do
+            code=$(curl -sS --max-time 15 -o /dev/null -w "%{http_code}" -L "$url")
+            echo "$url -> HTTP $code"
+            test "$code" -eq 200
+          done
+
+          echo "OK: all live MCP & OAuth endpoints healthy"

@@ -10,15 +10,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Manifest and skill consistency
+
+      - name: Manifest, skill, JSON, icon, and eval checks
         run: python3 .github/scripts/check_manifests.py
+
+      - name: Verify directory-plugin/ is in sync with root
+        run: python3 .github/scripts/sync_directory_plugin.py --check
+
+      - name: Compile-check all Python scripts
+        run: |
+          python3 -m py_compile \
+            .github/scripts/bump_version.py \
+            .github/scripts/check_manifests.py \
+            .github/scripts/sync_directory_plugin.py \
+            .github/scripts/test_renderers.py \
+            skills/company-deck-builder/scripts/render_deck.py \
+            skills/financial-model-excel-builder/scripts/render_valuation_xlsx.py
+
+      - name: Smoke-test PPTX and Excel deliverable renderers
+        run: |
+          python3 -m pip install --quiet python-pptx openpyxl
+          python3 .github/scripts/test_renderers.py
+
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
-      - name: Claude Code plugin validate
+
+      - name: Claude Code plugin strict directory validation
         run: |
           npm install -g @anthropic-ai/claude-code
           claude plugin validate . --profile directory --strict

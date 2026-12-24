@@ -7,6 +7,7 @@ Exits non-zero on any problem so CI can gate on it.
 import json
 import pathlib
 import re
+import struct
 import sys
 
 root = pathlib.Path(__file__).resolve().parent.parent.parent
@@ -37,8 +38,19 @@ if dp.exists():
             errors.append(f"directory-plugin/.claude-plugin/plugin.json differs from .claude-plugin/plugin.json on '{key}'")
     if load("directory-plugin/.mcp.json") != load(".mcp.json"):
         errors.append("directory-plugin/.mcp.json differs from .mcp.json")
-    if not (dp / ".claude-plugin" / "icon.png").exists():
+    icon_path = dp / ".claude-plugin" / "icon.png"
+    if not icon_path.exists():
         errors.append("directory-plugin/.claude-plugin/icon.png is missing")
+    else:
+        raw = icon_path.read_bytes()
+        if len(raw) > 2 * 1024 * 1024:
+            errors.append("directory-plugin/.claude-plugin/icon.png exceeds 2 MB")
+        if raw[:8] != b"\x89PNG\r\n\x1a\n" or len(raw) < 24:
+            errors.append("directory-plugin/.claude-plugin/icon.png is not a valid PNG")
+        else:
+            w, h = struct.unpack(">II", raw[16:24])
+            if w != h or not (512 <= w <= 2048):
+                errors.append(f"directory-plugin/.claude-plugin/icon.png must be square 512..2048px (got {w}x{h})")
     allowed_ext = {".md", ".txt", ".json", ".yml", ".yaml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ""}
     for f in sorted(dp.rglob("*")):
         if f.is_file():
@@ -65,11 +77,33 @@ for d in skill_dirs:
     fm = dict(line.split(": ", 1) for line in m.group(1).splitlines() if ": " in line)
     if fm.get("name") != d.name:
         errors.append(f"{d.name}: frontmatter name '{fm.get('name')}' does not match folder")
-    if len(fm.get("description", "")) > 1024:
+    raw_desc = fm.get("description", "").strip()
+    if not (raw_desc.startswith('"') and raw_desc.endswith('"')):
+        errors.append(f"{d.name}: frontmatter description must be double-quoted (avoids YAML colon warning)")
+    if len(raw_desc) > 1024:
         errors.append(f"{d.name}: description longer than 1024 characters")
+    if re.search(r";\s*pass\s+`", text):
+        errors.append(f"{d.name}: contains '; pass `...' which triggers Anthropic pass-CLI false positive; use 'supply' or 'provide'")
     for ref in re.findall(r"`(references/[^`]+)`", text):
         if not (d / ref).exists():
             errors.append(f"{d.name}: referenced file {ref} not found")
+
+for json_file in sorted(root.rglob("*.json")):
+    if ".git" in json_file.parts:
+        continue
+    try:
+        json.loads(json_file.read_text(encoding="utf-8"))
+    except Exception as exc:
+        errors.append(f"{json_file.relative_to(root)}: invalid JSON ({exc})")
+
+evals_dir = root / "evals"
+if evals_dir.exists():
+    for case in sorted(p for p in evals_dir.iterdir() if p.is_dir() and p.name != "mocks"):
+        if not (case / "prompt.md").exists():
+            errors.append(f"evals/{case.name}: missing prompt.md")
+        graders = list((case / "graders").glob("*.md")) if (case / "graders").exists() else []
+        if not graders:
+            errors.append(f"evals/{case.name}: missing graders/*.md")
 
 WORD_NUMBERS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5,
