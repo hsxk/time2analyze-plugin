@@ -11,10 +11,8 @@
   "license": "Apache-2.0",
   "keywords": ["japan", "edinet", "us-sec", "edgar", "disclosure", "financial-analysis", "due-diligence", "valuation", "governance", "j-gaap", "ifrs", "us-gaap", "pptx", "excel", "financial-model", "pitch-deck", "mcp"],
   "homepage": "https://time2analyze.com/mcp",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/hsxk/time2analyze-plugin"
-  },
+  "privacyPolicyUrl": "https://time2analyze.com/privacy",
+  "repository": "https://github.com/hsxk/time2analyze-plugin",
   "suggestedPrompts": [
     "Create a 5-year company overview PPTX deck for Toyota from EDINET filings",
     "Build a DCF, WACC, and peer comps Excel model (.xlsx) for Apple vs Microsoft",

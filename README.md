@@ -72,5 +72,5 @@ claude plugin eval .                 # mocked skill trigger & guardrail evals
 
 Releases are automated via `.github/workflows/release.yml` (`workflow_dispatch` or `vX.Y.Z` tag): validates, bumps all three manifests + `CHANGELOG.md`, packages a `.zip`, and publishes a GitHub Release so Claude Marketplace and the upgrade notifier pick up the new version.
 
-## License & Disclaimer
-Apache-2.0 ([LICENSE](LICENSE)). Outputs are analytical drafts for human verification against original filings — not investment, legal, accounting, or tax advice.
+## License, Privacy & Disclaimer
+Apache-2.0 ([LICENSE](LICENSE)) · [Privacy Policy](https://time2analyze.com/privacy) · [Terms of Service](https://time2analyze.com/terms). Outputs are analytical drafts for human verification against original filings — not investment, legal, accounting, or tax advice.
