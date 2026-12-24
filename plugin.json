@@ -2,7 +2,7 @@
   "name": "time2analyze",
   "displayName": "Time2Analyze",
   "version": "0.4.0",
-  "description": "JP EDINET & US SEC disclosure MCP with 9 specialist & deliverable skills: M&A FDD bridges, J-GAAP/IFRS/US-GAAP comparison, TOB/governance, audit red flags, fundamental teardowns, WACC/comps valuation, disclosure navigation, editable PPTX company decks, and live-formula Excel financial models.",
+  "description": "Japanese EDINET & US SEC filings for AI agents — generate editable PPTX company decks, live-formula DCF/Comps Excel models, and source-cited Japan M&A, accounting, and governance analysis.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Time2Analyze",
@@ -16,9 +16,9 @@
     "url": "https://github.com/hsxk/time2analyze-plugin"
   },
   "suggestedPrompts": [
-    "Build an investment-banking-grade company overview PPTX deck for Toyota using the last 5 years of EDINET filings",
-    "Create a 100% live-formula DCF, WACC, EV-to-Equity bridge, and peer comps Excel model (.xlsx) for Apple (AAPL) vs Microsoft (MSFT)",
-    "Build a Japan FDD QoE, Net Debt, and normalized working capital bridge for Toyota using latest EDINET filings",
-    "Compare Sony (JP IFRS) and Apple (US SEC) operating margins, segments, and cash flows on an aligned FX and accounting basis"
+    "Create a 5-year company overview PPTX deck for Toyota from EDINET filings",
+    "Build a DCF, WACC, and peer comps Excel model (.xlsx) for Apple vs Microsoft",
+    "Run a Japan FDD QoE, Net Debt, and NWC bridge for Toyota",
+    "Compare Sony (IFRS) and Apple (US GAAP) margins, segments, and cash flows"
   ]
 }
