@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- **`company-deck-builder`** skill + `references/deck-layout-spec.md`: guides AI agents to produce editable, investment-banking-grade `.pptx` company overview decks for JP EDINET & US SEC companies using `get_company_deck_data`.
+- **`financial-model-excel-builder`** skill + `references/excel-model-spec.md`: guides AI agents to produce 100% live-formula `.xlsx` DCF, WACC, EV-to-Equity bridge, 2D sensitivity, and peer comps workbooks using `get_valuation_model_pack` with blank-input readiness checks.
+- Updated `evals/mocks/time2analyze-edinet/_server.md`, `rules/AGENTS.md`, and `README.md` with the two new deliverable data pack tools and skills.
+
 ## 0.4.0 — 2026-12-21
 
 ### Changed

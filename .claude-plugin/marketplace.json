@@ -2,7 +2,7 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "time2analyze",
   "version": "0.4.0",
-  "description": "Time2Analyze JP EDINET & US SEC disclosure MCP and 7 specialist Japan financial analysis skills",
+  "description": "Time2Analyze JP EDINET & US SEC disclosure MCP with 9 financial analysis, PPTX deck, and live-formula Excel modeling skills",
   "owner": {
     "name": "Time2Analyze"
   },
@@ -10,7 +10,7 @@
     {
       "name": "time2analyze",
       "source": "./",
-      "description": "JP EDINET & US SEC disclosure MCP with 7 specialist Japan skills for M&A FDD, J-GAAP/IFRS/US-GAAP alignment, TOB/governance, audit red flags, fundamental research, WACC/comps valuation, and disclosure navigation."
+      "description": "JP EDINET & US SEC disclosure MCP with 9 specialist & deliverable skills: M&A FDD bridges, J-GAAP/IFRS/US-GAAP alignment, TOB/governance, audit red flags, fundamental teardowns, WACC/comps valuation, disclosure navigation, editable PPTX company decks, and live-formula Excel financial models."
     }
   ]
 }

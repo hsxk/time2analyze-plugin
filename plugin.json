@@ -2,22 +2,23 @@
   "name": "time2analyze",
   "displayName": "Time2Analyze",
   "version": "0.4.0",
-  "description": "JP EDINET & US SEC disclosure MCP with 7 specialist Japan skills for M&A FDD bridges, J-GAAP vs IFRS/US-GAAP comparison, TOB/governance review, audit red flags, fundamental teardowns, WACC/comps valuation, and disclosure evidence navigation.",
+  "description": "JP EDINET & US SEC disclosure MCP with 9 specialist & deliverable skills: M&A FDD bridges, J-GAAP/IFRS/US-GAAP comparison, TOB/governance, audit red flags, fundamental teardowns, WACC/comps valuation, disclosure navigation, editable PPTX company decks, and live-formula Excel financial models.",
   "logo": "assets/logo.svg",
   "author": {
     "name": "Time2Analyze",
     "url": "https://time2analyze.com"
   },
   "license": "Apache-2.0",
-  "keywords": ["japan", "edinet", "us-sec", "edgar", "disclosure", "financial-analysis", "due-diligence", "valuation", "governance", "j-gaap", "ifrs", "us-gaap", "mcp"],
+  "keywords": ["japan", "edinet", "us-sec", "edgar", "disclosure", "financial-analysis", "due-diligence", "valuation", "governance", "j-gaap", "ifrs", "us-gaap", "pptx", "excel", "financial-model", "pitch-deck", "mcp"],
   "homepage": "https://time2analyze.com/mcp",
   "repository": {
     "type": "git",
     "url": "https://github.com/hsxk/time2analyze-plugin"
   },
   "suggestedPrompts": [
+    "Build an investment-banking-grade company overview PPTX deck for Toyota using the last 5 years of EDINET filings",
+    "Create a 100% live-formula DCF, WACC, EV-to-Equity bridge, and peer comps Excel model (.xlsx) for Apple (AAPL) vs Microsoft (MSFT)",
     "Build a Japan FDD QoE, Net Debt, and normalized working capital bridge for Toyota using latest EDINET filings",
-    "Compare Sony (JP IFRS) and Apple (US SEC) operating margins, segments, and cash flows on an aligned FX and accounting basis",
-    "Screen a Japanese listed company for audit KAM risks, going-concern flags, and restatement diffs"
+    "Compare Sony (JP IFRS) and Apple (US SEC) operating margins, segments, and cash flows on an aligned FX and accounting basis"
   ]
 }

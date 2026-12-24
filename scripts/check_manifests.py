@@ -54,9 +54,13 @@ WORD_NUMBERS = {
     "six": 6, "seven": 7, "eight": 8, "nine": 9, "ten": 10,
 }
 readme = (root / "README.md").read_text(encoding="utf-8")
-m = re.search(r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+Specialist Japan Skills", readme, re.I)
+m = re.search(
+    r"(\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+Specialist(?:\s+Japan|\s+&\s+Deliverable)\s+Skills",
+    readme,
+    re.I,
+)
 if not m:
-    errors.append("README.md missing '<N> Specialist Japan Skills' heading")
+    errors.append("README.md missing '<N> Specialist ... Skills' heading")
 else:
     raw_count = m.group(1).lower()
     declared = int(raw_count) if raw_count.isdigit() else WORD_NUMBERS[raw_count]
