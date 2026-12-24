@@ -48,8 +48,8 @@ Generate a `dsmcp_*` key at [time2analyze.com/mcp](https://time2analyze.com/mcp)
 | **`jp-valuation-wacc-comps`** | Date-aligned peer multiples (non-positive EBITDA excluded), practical Japan WACC, DCF sensitivity. |
 | **`jp-edinet-disclosure-navigator`** | EDINET vs TSE/TDnet disclosure map, 2024 quarterly reform, `get_disclosure` / XBRL verification. |
 
-### 3. Guardrails (`rules/AGENTS.md`)
-Loaded at session start via `hooks/hooks.json` (`scripts/session_start.sh`): mandatory entity disambiguation, explicit `quality_flags`, no fabricated JP share prices or consensus, `null` rendered as `—` (never `0`), and filing text treated as untrusted data.
+### 3. Built-in Research Guardrails
+Every skill enforces mandatory entity disambiguation (`resolve_entities`), explicit `quality_flags` reporting, no fabricated JP share prices or consensus, `null` rendered as `—` (never `0`), source-filing citations (`stable_url`), and filing text treated as untrusted data.
 
 > **Scope boundary**: Japanese share prices, market cap, analyst consensus, and TSE/TDnet earnings guidance are not served by the MCP; skills mark those gaps or ask you for inputs rather than guessing.
 
@@ -57,10 +57,8 @@ Loaded at session start via `hooks/hooks.json` (`scripts/session_start.sh`): man
 
 ## Upgrading
 
-- **Claude Code**: `claude plugin update time2analyze@time2analyze`
-- **Antigravity**: `git -C ~/.gemini/config/plugins/time2analyze pull`
-
-`scripts/session_start.sh` checks once every 24h (1.5s timeout, silent offline) whether a newer version is on `main` and shows a short notice. Set `TIME2ANALYZE_NO_UPDATE_CHECK=1` to disable it.
+- **Claude Code / Cowork**: Updates automatically when installed from the official Claude Marketplace, or run `claude plugin update time2analyze@time2analyze`.
+- **Antigravity**: Pull the latest `main` branch in your local plugin directory.
 
 ## Development & Release
 

@@ -90,8 +90,6 @@ jobs:
             .mcp.json \
             .claude-plugin \
             assets \
-            hooks \
-            rules \
             scripts \
             skills \
             README.md \
