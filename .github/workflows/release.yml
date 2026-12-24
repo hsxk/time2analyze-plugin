@@ -1,0 +1,149 @@
+name: release
+
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Semver bump (ignored if explicit version is set)"
+        type: choice
+        default: minor
+        options:
+          - patch
+          - minor
+          - major
+      version:
+        description: "Optional explicit version (e.g. 0.5.0)"
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        description: "Validate and build archive without pushing tag or publishing release"
+        type: boolean
+        default: false
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Claude Code CLI for plugin validation
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Resolve version and bump manifests (workflow_dispatch)
+        id: ver
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ inputs.version }}" ]; then
+              NEW_VER=$(python3 scripts/bump_version.py --version "${{ inputs.version }}")
+            else
+              NEW_VER=$(python3 scripts/bump_version.py --bump "${{ inputs.bump }}")
+            fi
+            echo "version=${NEW_VER}" >> "$GITHUB_OUTPUT"
+            echo "tag=v${NEW_VER}" >> "$GITHUB_OUTPUT"
+            echo "bumped=true" >> "$GITHUB_OUTPUT"
+          else
+            TAG="${GITHUB_REF_NAME}"
+            VER="${TAG#v}"
+            MANIFEST_VER=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+            if [ "${VER}" != "${MANIFEST_VER}" ]; then
+              echo "ERROR: tag ${TAG} does not match plugin.json version ${MANIFEST_VER}" >&2
+              exit 1
+            fi
+            echo "version=${VER}" >> "$GITHUB_OUTPUT"
+            echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+            echo "bumped=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Validate manifests, skills, and Claude Code plugin schema
+        run: |
+          python3 scripts/check_manifests.py
+          claude plugin validate .
+          python3 -m py_compile \
+            scripts/bump_version.py \
+            scripts/check_manifests.py \
+            skills/company-deck-builder/scripts/render_deck.py \
+            skills/financial-model-excel-builder/scripts/render_valuation_xlsx.py
+
+      - name: Package distributable plugin archive
+        run: |
+          ARCHIVE="time2analyze-plugin-${{ steps.ver.outputs.tag }}.zip"
+          zip -r "${ARCHIVE}" \
+            plugin.json \
+            mcp_config.json \
+            .mcp.json \
+            .claude-plugin \
+            assets \
+            hooks \
+            rules \
+            scripts \
+            skills \
+            README.md \
+            CHANGELOG.md \
+            LICENSE
+          echo "archive=${ARCHIVE}" >> "$GITHUB_ENV"
+
+      - name: Commit bumped marketplace manifests and push tag
+        if: ${{ steps.ver.outputs.bumped == 'true' && !inputs.dry_run }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json CHANGELOG.md
+          git commit -m "chore(release): publish Time2Analyze Plugin ${{ steps.ver.outputs.tag }} [skip ci]"
+          git tag -a "${{ steps.ver.outputs.tag }}" -m "Time2Analyze Plugin ${{ steps.ver.outputs.tag }}"
+          git push origin HEAD:main
+          git push origin "${{ steps.ver.outputs.tag }}"
+
+      - name: Publish GitHub Release (updates Claude Marketplace & upgrade notifier)
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REL_VERSION: ${{ steps.ver.outputs.version }}
+          REL_TAG: ${{ steps.ver.outputs.tag }}
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          ver = os.environ["REL_VERSION"]
+          notes = subprocess.check_output(
+              ["python3", "scripts/bump_version.py", "--extract-notes", ver],
+              text=True,
+          ).strip()
+          body = (
+              f"{notes}\n\n---\n\n"
+              "### Upgrade Instructions\n\n"
+              "- **Claude Code / Cowork (Marketplace)**:\n"
+              "  ```bash\n"
+              "  claude plugin update time2analyze@time2analyze\n"
+              "  ```\n"
+              "  *(First-time install: `claude plugin marketplace add hsxk/time2analyze-plugin && claude plugin install time2analyze@time2analyze`)*\n\n"
+              "- **Antigravity**:\n"
+              "  ```bash\n"
+              "  git -C ~/.gemini/config/plugins/time2analyze pull\n"
+              "  ```\n"
+          )
+          pathlib.Path("release_notes.md").write_text(body, encoding="utf-8")
+          PY
+          if gh release view "${REL_TAG}" >/dev/null 2>&1; then
+            gh release edit "${REL_TAG}" --notes-file release_notes.md
+            gh release upload "${REL_TAG}" "${archive}" --clobber
+          else
+            gh release create "${REL_TAG}" "${archive}" \
+              --title "Time2Analyze Plugin ${REL_TAG}" \
+              --notes-file release_notes.md
+          fi
