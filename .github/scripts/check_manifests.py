@@ -62,6 +62,14 @@ if dp.exists():
     root_skills = sorted(p.name for p in (root / "skills").iterdir() if p.is_dir())
     if dp_skills != root_skills:
         errors.append(f"directory-plugin/skills ({dp_skills}) differs from skills/ ({root_skills})")
+    dp_readme = (dp / "README.md").read_text(encoding="utf-8")
+    for bad_pat, label in (
+        (r"\b(git\s+clone|claude\s+plugin|npm|pip|bash)\b", "shell/install command"),
+        (r"(\.mcp\.json|settings\.json|plugin\.json|CLAUDE\.md|AGENTS\.md)", "config filename"),
+        (r"\s--[a-zA-Z][a-zA-Z0-9_-]*", "CLI flag"),
+    ):
+        if re.search(bad_pat, dp_readme, re.I):
+            errors.append(f"directory-plugin/README.md contains disallowed {label} (triggers AUTO_REFUSED)")
 
 skill_dirs = sorted(p for p in (root / "skills").iterdir() if p.is_dir())
 for d in skill_dirs:

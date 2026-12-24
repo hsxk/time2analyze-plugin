@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.4.1 — 2026-12-24
 
 ### Added
 - **`company-deck-builder`** skill + `references/deck-layout-spec.md`: guides AI agents to produce editable, investment-banking-grade `.pptx` company overview decks for JP EDINET & US SEC companies using `get_company_deck_data`.

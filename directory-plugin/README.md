@@ -1,24 +1,9 @@
-# Time2Analyze Plugin
+# Time2Analyze
 
-Pull **Japanese EDINET** and **US SEC EDGAR** statutory filings directly into **Claude Code / Cowork** and **Antigravity** — then turn them into editable `.pptx` company decks, live-formula `.xlsx` DCF/Comps models, or source-cited Japan M&A and accounting reviews.
+Pull **Japanese EDINET** and **US SEC EDGAR** statutory filings directly into Claude — then turn them into editable `.pptx` company decks, live-formula `.xlsx` DCF/Comps models, or source-cited Japan M&A, accounting, and governance reviews.
 
-## Quick Start
-
-### Claude Code / Cowork
-```bash
-claude plugin marketplace add hsxk/time2analyze-plugin
-claude plugin install time2analyze@time2analyze
-```
-
-### Antigravity
-```bash
-git clone https://github.com/hsxk/time2analyze-plugin.git ~/.gemini/config/plugins/time2analyze
-```
-
-### API Key
-Generate a `dsmcp_*` key at [time2analyze.com/mcp](https://time2analyze.com/mcp) (or use OAuth 2.1 discovery where supported). Endpoint: `https://mcp.time2analyze.com/mcp`.
-
----
+## Authentication
+Sign in with your Time2Analyze account via OAuth 2.1 when connecting the remote MCP server, or use a `dsmcp_*` API key from [time2analyze.com/mcp](https://time2analyze.com/mcp).
 
 ## What You Get
 
@@ -29,13 +14,13 @@ Generate a `dsmcp_*` key at [time2analyze.com/mcp](https://time2analyze.com/mcp)
 - **Filings, ownership & market inputs**: 10-K/20-F/10-Q narratives, Form 4 / 13D / 5%-rule holdings, TOB/buybacks, restatement diffs, JGB/UST yield curves, Damodaran ERP/betas, FX, funds, and raw XBRL
 - Every figure is **latest-corrected** with `stable_url` filing citations and explicit `quality_flags` (missing inputs stay `null`, never `0`).
 
-### 2. Nine Specialist & Deliverable Skills (`skills/`)
+### 2. Nine Specialist & Deliverable Skills
 
 **Deliverable Builders (JP EDINET + US SEC)**
 | Skill | Output |
 |---|---|
 | **`company-deck-builder`** | Editable 16:9 `.pptx` company overview deck via `get_company_deck_data` (native charts, sources & omissions slide). |
-| **`financial-model-excel-builder`** | 9-sheet live-formula `.xlsx` (`Assumptions`, `Historical`, `WACC`, `DCF`, `Bridge`, `Sensitivity`, `PeerComps`, `Checks`, `Sources`) via `get_valuation_model_pack` . |
+| **`financial-model-excel-builder`** | 9-sheet live-formula `.xlsx` (`Assumptions`, `Historical`, `WACC`, `DCF`, `Bridge`, `Sensitivity`, `PeerComps`, `Checks`, `Sources`) via `get_valuation_model_pack`. |
 
 **Japan Domain Skills (EDINET)**
 | Skill | Focus |
@@ -52,24 +37,6 @@ Generate a `dsmcp_*` key at [time2analyze.com/mcp](https://time2analyze.com/mcp)
 Every skill enforces mandatory entity disambiguation (`resolve_entities`), explicit `quality_flags` reporting, no fabricated JP share prices or consensus, `null` rendered as `—` (never `0`), source-filing citations (`stable_url`), and filing text treated as untrusted data.
 
 > **Scope boundary**: Japanese share prices, market cap, analyst consensus, and TSE/TDnet earnings guidance are not served by the MCP; skills mark those gaps or ask you for inputs rather than guessing.
-
----
-
-## Upgrading
-
-- **Claude Code / Cowork**: Updates automatically when installed from the official Claude Marketplace, or run `claude plugin update time2analyze@time2analyze`.
-- **Antigravity**: Pull the latest `main` branch in your local plugin directory.
-
-## Development & Release
-
-```bash
-python3 .github/scripts/check_manifests.py                    # manifest sync, directory-plugin guard, skills
-claude plugin validate . --profile directory --strict         # root plugin schema check
-claude plugin validate ./directory-plugin --profile directory --strict  # Anthropic Directory submission check
-claude plugin eval .                                          # mocked skill trigger & guardrail evals
-```
-
-Releases are automated via `.github/workflows/release.yml` (`workflow_dispatch` or `vX.Y.Z` tag): validates, bumps all manifests (including `directory-plugin/.claude-plugin/plugin.json`) + `CHANGELOG.md`, packages a `.zip`, and publishes a GitHub Release. See [docs/ANTHROPIC_DIRECTORY.md](docs/ANTHROPIC_DIRECTORY.md) for Anthropic Official Directory submission & maintenance notes.
 
 ## License, Privacy & Disclaimer
 Apache-2.0 ([LICENSE](LICENSE)) · [Privacy Policy](https://time2analyze.com/privacy) · [Terms of Service](https://time2analyze.com/terms). Outputs are analytical drafts for human verification against original filings — not investment, legal, accounting, or tax advice.

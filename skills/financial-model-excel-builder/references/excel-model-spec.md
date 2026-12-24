@@ -55,7 +55,7 @@ Match `dcfWorkpaper.ts` step sizes:
 - **WACC steps (rows)**: `-1.00%`, `-0.50%`, `0.00%` (Base), `+0.50%`, `+1.00%`
 - **Terminal Growth `g` steps (columns)**: `-0.50%`, `-0.25%`, `0.00%` (Base), `+0.25%`, `+0.50%`
 - Highlight the center base-case cell in `#E8EFFC` bold.
-- Guard every cell with `=IF(OR(NOT(Assumptions!$C$Ready), WACC_cell <= g_cell), "", ...)` so invalid combinations never return negative terminal values.
+- Guard every cell with `=IF(OR(NOT(Assumptions!B16), WACC_cell <= g_cell), "", ...)` so invalid combinations never return negative terminal values.
 
 ## 5. Peer Comps Integrity Rules (`PeerComps` Sheet)
 
