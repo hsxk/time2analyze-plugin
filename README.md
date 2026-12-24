@@ -63,12 +63,13 @@ Every skill enforces mandatory entity disambiguation (`resolve_entities`), expli
 ## Development & Release
 
 ```bash
-python3 .github/scripts/check_manifests.py   # manifest sync, frontmatter, references, mock tools
-claude plugin validate .             # Claude Code schema check
-claude plugin eval .                 # mocked skill trigger & guardrail evals
+python3 .github/scripts/check_manifests.py                    # manifest sync, directory-plugin guard, skills
+claude plugin validate . --profile directory --strict         # root plugin schema check
+claude plugin validate ./directory-plugin --profile directory --strict  # Anthropic Directory submission check
+claude plugin eval .                                          # mocked skill trigger & guardrail evals
 ```
 
-Releases are automated via `.github/workflows/release.yml` (`workflow_dispatch` or `vX.Y.Z` tag): validates, bumps all three manifests + `CHANGELOG.md`, packages a `.zip`, and publishes a GitHub Release so Claude Marketplace and the upgrade notifier pick up the new version.
+Releases are automated via `.github/workflows/release.yml` (`workflow_dispatch` or `vX.Y.Z` tag): validates, bumps all manifests (including `directory-plugin/.claude-plugin/plugin.json`) + `CHANGELOG.md`, packages a `.zip`, and publishes a GitHub Release. See [docs/ANTHROPIC_DIRECTORY.md](docs/ANTHROPIC_DIRECTORY.md) for Anthropic Official Directory submission & maintenance notes.
 
 ## License, Privacy & Disclaimer
 Apache-2.0 ([LICENSE](LICENSE)) · [Privacy Policy](https://time2analyze.com/privacy) · [Terms of Service](https://time2analyze.com/terms). Outputs are analytical drafts for human verification against original filings — not investment, legal, accounting, or tax advice.

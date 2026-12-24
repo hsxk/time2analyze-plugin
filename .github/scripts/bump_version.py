@@ -22,6 +22,7 @@ MANIFESTS = (
     "plugin.json",
     ".claude-plugin/plugin.json",
     ".claude-plugin/marketplace.json",
+    "directory-plugin/.claude-plugin/plugin.json",
 )
 
 

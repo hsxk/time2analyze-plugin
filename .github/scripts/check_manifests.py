@@ -29,6 +29,28 @@ if mk.get("version") != cc.get("version"):
 if load(".mcp.json") != load("mcp_config.json"):
     errors.append(".mcp.json and mcp_config.json differ")
 
+dp = root / "directory-plugin"
+if dp.exists():
+    dp_cc = load("directory-plugin/.claude-plugin/plugin.json")
+    for key in ("name", "version", "description", "license", "homepage", "privacyPolicyUrl", "repository"):
+        if dp_cc.get(key) != cc.get(key):
+            errors.append(f"directory-plugin/.claude-plugin/plugin.json differs from .claude-plugin/plugin.json on '{key}'")
+    if load("directory-plugin/.mcp.json") != load(".mcp.json"):
+        errors.append("directory-plugin/.mcp.json differs from .mcp.json")
+    if not (dp / ".claude-plugin" / "icon.png").exists():
+        errors.append("directory-plugin/.claude-plugin/icon.png is missing")
+    allowed_ext = {".md", ".txt", ".json", ".yml", ".yaml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ""}
+    for f in sorted(dp.rglob("*")):
+        if f.is_file():
+            if f.suffix.lower() not in allowed_ext:
+                errors.append(f"directory-plugin contains disallowed file type: {f.relative_to(dp)}")
+            elif f.read_bytes()[:2] == b"#!":
+                errors.append(f"directory-plugin contains executable shebang file: {f.relative_to(dp)}")
+    dp_skills = sorted(p.name for p in (dp / "skills").iterdir() if p.is_dir())
+    root_skills = sorted(p.name for p in (root / "skills").iterdir() if p.is_dir())
+    if dp_skills != root_skills:
+        errors.append(f"directory-plugin/skills ({dp_skills}) differs from skills/ ({root_skills})")
+
 skill_dirs = sorted(p for p in (root / "skills").iterdir() if p.is_dir())
 for d in skill_dirs:
     f = d / "SKILL.md"
