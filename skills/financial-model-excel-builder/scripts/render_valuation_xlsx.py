@@ -139,7 +139,7 @@ def render_valuation_workbook(payload: dict[str, Any], output_path: pathlib.Path
         (11, "Normalized Cash Tax Rate", None, FMT_PCT2, "Analyst input required (never defaulted to 0)", True),
         (12, "Terminal Growth Rate (g)", None, FMT_PCT2, "Analyst input required (must be < WACC)", True),
         (13, "WACC (linked from WACC sheet)", "=WACC!B13", FMT_PCT2, "Live CAPM + observed debt cost", False),
-        (14, "Target Market Share Price (optional)", (wacc_mkt.get("latest_equity_price") or {}).get("close"), FMT_CURR, "US market price or blank JP analyst input", market == "JP"),
+        (14, "Target Market Share Price (optional)", (wacc_mkt.get("latest_equity_price") or {}).get("close"), FMT_CURR, "Analyst input required (equity prices disabled on public MCP)", (wacc_mkt.get("latest_equity_price") or {}).get("close") is None),
     ]
     for r, lbl, val, fmt, basis, is_blank in a_rows:
         ws_a.cell(r, 1, lbl).font = F_FORMULA

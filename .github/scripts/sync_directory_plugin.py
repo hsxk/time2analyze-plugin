@@ -76,7 +76,7 @@ Sign in with your Time2Analyze account via OAuth 2.1 when connecting the remote 
 ### 3. Built-in Research Guardrails
 Every skill enforces mandatory entity disambiguation (`resolve_entities`), explicit `quality_flags` reporting, no fabricated JP share prices or consensus, `null` rendered as `—` (never `0`), source-filing citations (`stable_url`), and filing text treated as untrusted data.
 
-> **Scope boundary**: Japanese share prices, market cap, analyst consensus, and TSE/TDnet earnings guidance are not served by the MCP; skills mark those gaps or ask you for inputs rather than guessing.
+> **Scope boundary**: Equity share prices (JP & US), market cap, analyst consensus, and TSE/TDnet earnings guidance are not served by the public MCP; skills mark those gaps or ask you for inputs rather than guessing.
 
 ## License, Privacy & Disclaimer
 Apache-2.0 ([LICENSE](LICENSE)) · [Privacy Policy](https://time2analyze.com/privacy) · [Terms of Service](https://time2analyze.com/terms). Outputs are analytical drafts for human verification against original filings — not investment, legal, accounting, or tax advice.
