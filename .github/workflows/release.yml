@@ -51,9 +51,9 @@ jobs:
         run: |
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             if [ -n "${{ inputs.version }}" ]; then
-              NEW_VER=$(python3 scripts/bump_version.py --version "${{ inputs.version }}")
+              NEW_VER=$(python3 .github/scripts/bump_version.py --version "${{ inputs.version }}")
             else
-              NEW_VER=$(python3 scripts/bump_version.py --bump "${{ inputs.bump }}")
+              NEW_VER=$(python3 .github/scripts/bump_version.py --bump "${{ inputs.bump }}")
             fi
             echo "version=${NEW_VER}" >> "$GITHUB_OUTPUT"
             echo "tag=v${NEW_VER}" >> "$GITHUB_OUTPUT"
@@ -73,11 +73,11 @@ jobs:
 
       - name: Validate manifests, skills, and Claude Code plugin schema
         run: |
-          python3 scripts/check_manifests.py
+          python3 .github/scripts/check_manifests.py
           claude plugin validate . --profile directory --strict
           python3 -m py_compile \
-            scripts/bump_version.py \
-            scripts/check_manifests.py \
+            .github/scripts/bump_version.py \
+            .github/scripts/check_manifests.py \
             skills/company-deck-builder/scripts/render_deck.py \
             skills/financial-model-excel-builder/scripts/render_valuation_xlsx.py
 
@@ -90,7 +90,6 @@ jobs:
             .mcp.json \
             .claude-plugin \
             assets \
-            scripts \
             skills \
             README.md \
             CHANGELOG.md \
@@ -119,7 +118,7 @@ jobs:
           import os, pathlib, subprocess
           ver = os.environ["REL_VERSION"]
           notes = subprocess.check_output(
-              ["python3", "scripts/bump_version.py", "--extract-notes", ver],
+              ["python3", ".github/scripts/bump_version.py", "--extract-notes", ver],
               text=True,
           ).strip()
           body = (

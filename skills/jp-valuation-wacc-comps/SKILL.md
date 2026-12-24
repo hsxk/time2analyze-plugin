@@ -1,6 +1,6 @@
 ---
 name: jp-valuation-wacc-comps
-description: Build evidence-backed Japanese company valuations—peer comparable multiples (EV/EBITDA, P/E, PBR), practical Japan WACC derivation, and DCF sensitivity analysis—using the time2analyze-edinet MCP server. Use when the user asks to value a Japanese listed company, build a peer comps table, estimate WACC from disclosed filings, or run DCF sensitivity scenarios. Not for FDD debt-like or working-capital adjustments (use jp-fdd-qoe-bridge). Triggers (JA/ZH): 企業価値評価, バリュエーション, 類似会社比較, マルチプル, EV/EBITDA, PBR, 割引率, WACC, DCF, 株価算定, 估值, 可比公司, 折现率.
+description: "Build evidence-backed Japanese company valuations—peer comparable multiples (EV/EBITDA, P/E, PBR), practical Japan WACC derivation, and DCF sensitivity analysis—using the time2analyze-edinet MCP server. Use when the user asks to value a Japanese listed company, build a peer comps table, estimate WACC from disclosed filings, or run DCF sensitivity scenarios. Not for FDD debt-like or working-capital adjustments (use jp-fdd-qoe-bridge). Triggers (JA/ZH): 企業価値評価, バリュエーション, 類似会社比較, マルチプル, EV/EBITDA, PBR, 割引率, WACC, DCF, 株価算定, 估值, 可比公司, 折现率."
 ---
 
 # Japan Valuation, Practical WACC & Comparable Multiples
@@ -9,7 +9,7 @@ Construct transparent, date-aligned valuation workbooks for Japanese listed comp
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
 - No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/bottom-up industry betas, FX rates, and US equity prices **are** available via `get_valuation_market_inputs`.
@@ -29,7 +29,7 @@ Canonical rules live in `rules/AGENTS.md` (injected at session start by the plug
    - Call `get_valuation_market_inputs` (passing `as_of`, `country="JP"`, and optional `d_e_ratio` / `tax_rate` / `fx_pair`) to retrieve official MOF JGB yield curve (`risk_free_10y`), Damodaran Japan ERP, bottom-up industry beta, and FX rates.
 3. **Screen & align comparable peers**
    - Call `search_industries` / `screen_companies` to build a peer set matched by industry, business model, and scale.
-   - Call `compare_companies` and `get_industry_context` (note: neither accepts an `as_of` parameter; pass `target_currency` to `compare_companies` when comparing across currencies). `compare_companies` benchmarks per JSIC class; read `shared_industry` before quoting an industry figure, and do not pass TSE 33-sector codes to JSIC-based tools.
+   - Call `compare_companies` and `get_industry_context` (note: neither accepts an `as_of` parameter; supply `target_currency` to `compare_companies` when comparing across currencies). `compare_companies` benchmarks per JSIC class; read `shared_industry` before quoting an industry figure, and do not supply TSE 33-sector codes to JSIC-based tools.
    - **JP equity prices**: Japanese share prices, market capitalisation, and EV are not available from the server in this release. Ask the user for share price and price date (or market caps) per JP company; otherwise leave Market Cap / EV / P/E / PBR as `Requires market data` instead of estimating.
    - Check each peer's accounting standard (J-GAAP vs IFRS); flag goodwill amortization or lease differences that distort EV/EBITDA or P/E.
 4. **Verify debt cost & filing evidence**

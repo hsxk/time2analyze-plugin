@@ -63,7 +63,7 @@ Every skill enforces mandatory entity disambiguation (`resolve_entities`), expli
 ## Development & Release
 
 ```bash
-python3 scripts/check_manifests.py   # manifest sync, frontmatter, references, mock tools
+python3 .github/scripts/check_manifests.py   # manifest sync, frontmatter, references, mock tools
 claude plugin validate .             # Claude Code schema check
 claude plugin eval .                 # mocked skill trigger & guardrail evals
 ```

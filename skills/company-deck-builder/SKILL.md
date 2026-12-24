@@ -1,6 +1,6 @@
 ---
 name: company-deck-builder
-description: Build editable, investment-banking-grade company overview presentations (.pptx) for Japanese EDINET and US SEC listed companies using `get_company_deck_data` from the time2analyze-edinet MCP server. Use when the user asks to create a company profile deck, IC briefing slides, client pitch deck, or executive overview PPTX from statutory disclosures. Triggers (JA/ZH/EN): 会社概要スライド, 企業概要PPT, プレゼン資料作成, 生成公司PPT, 制作公司介绍PPT, 投行PPT, 汇报Deck, company deck, profile presentation, build pptx.
+description: "Build editable, investment-banking-grade company overview presentations (.pptx) for Japanese EDINET and US SEC listed companies using `get_company_deck_data` from the time2analyze-edinet MCP server. Use when the user asks to create a company profile deck, IC briefing slides, client pitch deck, or executive overview PPTX from statutory disclosures. Triggers (JA/ZH/EN): 会社概要スライド, 企業概要PPT, プレゼン資料作成, 生成公司PPT, 制作公司介绍PPT, 投行PPT, 汇报Deck, company deck, profile presentation, build pptx."
 ---
 
 # Company Overview Presentation Builder (JP EDINET & US SEC)
@@ -9,7 +9,7 @@ Produce clean, editable `.pptx` company overview decks backed by statutory filin
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Always resolve the target company first with `resolve_entities` and pass the returned canonical ID (`edinet_code` such as `E02144` or `sec:<10-digit CIK>` such as `sec:0000320193`) to `get_company_deck_data`. Stop and ask the user to confirm if `ambiguous_entity` is raised or multiple candidates share top confidence.
 - Never fabricate numbers, segments, customers, or peer benchmarks. Any section listed in `data.omissions` or `data.unauthorized_sections` must be omitted from body slides and transparently disclosed on the final **Sources & Omissions** slide.

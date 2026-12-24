@@ -1,6 +1,6 @@
 ---
 name: jp-red-flags-audit-review
-description: Conduct a Japanese financial red-flags, audit-opinion, Key Audit Matters (KAM), going-concern (GC), J-SOX internal control, and restatement review using the time2analyze-edinet MCP server. Use when the user asks to screen a Japanese company for accounting red flags, audit risks, KAM changes, going-concern warnings, or filing restatements. Not for ownership, TOB, or governance questions (use jp-governance-tob-ownership). Triggers (JA/ZH): 監査意見, 監査上の主要な検討事項, KAM, 継続企業の前提, GC注記, 内部統制の重要な不備, 訂正報告書, 不正会計, 粉飾, 审计意见, 持续经营, 财务造假, 风险信号.
+description: "Conduct a Japanese financial red-flags, audit-opinion, Key Audit Matters (KAM), going-concern (GC), J-SOX internal control, and restatement review using the time2analyze-edinet MCP server. Use when the user asks to screen a Japanese company for accounting red flags, audit risks, KAM changes, going-concern warnings, or filing restatements. Not for ownership, TOB, or governance questions (use jp-governance-tob-ownership). Triggers (JA/ZH): 監査意見, 監査上の主要な検討事項, KAM, 継続企業の前提, GC注記, 内部統制の重要な不備, 訂正報告書, 不正会計, 粉飾, 审计意见, 持续经营, 财务造假, 风险信号."
 ---
 
 # Japan Financial Red Flags, Audit Opinion & Restatement Review
@@ -9,7 +9,7 @@ Execute an evidence-backed accounting risk and audit review on a Japanese listed
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
 - No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, FX rates, and US equity prices are available via `get_valuation_market_inputs`.

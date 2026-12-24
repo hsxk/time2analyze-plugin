@@ -1,6 +1,6 @@
 ---
 name: jp-fdd-qoe-bridge
-description: Build Japan M&A financial due diligence (FDD) deliverables—Quality of Earnings (QoE), Net Debt / Debt-like items, Normalized Working Capital (NWC), and EV-to-Equity value bridges—from EDINET filings via the time2analyze-edinet MCP server. Use when the user asks for FDD, QoE adjustments, net debt or debt-like classification, working capital peg analysis, or purchase-price bridge analysis on a Japanese listed company. Not for market-multiple valuation or WACC (use jp-valuation-wacc-comps). Triggers (JA/ZH): 財務DD, 財務デューデリジェンス, 正常収益力, QoE, ネットデット, 有利子負債, 正常運転資本, 株式価値ブリッジ, 财务尽调, 尽职调查, 净债务, 营运资本.
+description: "Build Japan M&A financial due diligence (FDD) deliverables—Quality of Earnings (QoE), Net Debt / Debt-like items, Normalized Working Capital (NWC), and EV-to-Equity value bridges—from EDINET filings via the time2analyze-edinet MCP server. Use when the user asks for FDD, QoE adjustments, net debt or debt-like classification, working capital peg analysis, or purchase-price bridge analysis on a Japanese listed company. Not for market-multiple valuation or WACC (use jp-valuation-wacc-comps). Triggers (JA/ZH): 財務DD, 財務デューデリジェンス, 正常収益力, QoE, ネットデット, 有利子負債, 正常運転資本, 株式価値ブリッジ, 财务尽调, 尽职调查, 净债务, 营运资本."
 ---
 
 # Japan M&A FDD: QoE, Net Debt & Normalized Working Capital Bridge
@@ -9,7 +9,7 @@ Execute an evidence-backed Japanese Financial Due Diligence (FDD) screen using `
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
 - No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, FX rates, and US equity prices are available via `get_valuation_market_inputs`.

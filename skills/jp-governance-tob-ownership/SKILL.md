@@ -1,6 +1,6 @@
 ---
 name: jp-governance-tob-ownership
-description: Analyze Japanese corporate governance, 5% large-shareholding filings (大量保有報告書), tender offers (TOB), cross-shareholdings (政策保有株式), parent-subsidiary listings, and capital actions using the time2analyze-edinet MCP server. Use when the user asks about activist stakes, large-holder changes, TOB rules or signals, policy shareholdings, or governance risk on a Japanese listed company. Not for accounting or audit red flags (use jp-red-flags-audit-review). Triggers (JA/ZH): 公開買付け, 5%ルール, アクティビスト, 親子上場, ガバナンス, 買収防衛, 要约收购, 举牌, 交叉持股, 公司治理.
+description: "Analyze Japanese corporate governance, 5% large-shareholding filings (大量保有報告書), tender offers (TOB), cross-shareholdings (政策保有株式), parent-subsidiary listings, and capital actions using the time2analyze-edinet MCP server. Use when the user asks about activist stakes, large-holder changes, TOB rules or signals, policy shareholdings, or governance risk on a Japanese listed company. Not for accounting or audit red flags (use jp-red-flags-audit-review). Triggers (JA/ZH): 公開買付け, 5%ルール, アクティビスト, 親子上場, ガバナンス, 買収防衛, 要约收购, 举牌, 交叉持股, 公司治理."
 ---
 
 # Japan Corporate Governance, TOB & Large Shareholding Review
@@ -9,7 +9,7 @@ Analyze ownership shifts, takeover dynamics, and cross-shareholding governance o
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
 - No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, FX rates, and US equity prices are available via `get_valuation_market_inputs`.

@@ -1,6 +1,6 @@
 ---
 name: jp-company-fundamental-teardown
-description: Produce a structured, evidence-backed fundamental equity research teardown of a Japanese listed company (business model, profitability, cash-flow quality, ROIC & capital allocation, guidance track record, credit & EPS dilution) using the time2analyze-edinet MCP server. Use when the user asks for a deep-dive company analysis, fundamental teardown, earnings quality review, or investment research memo on a Japanese stock. Not for M&A due-diligence adjustments (use jp-fdd-qoe-bridge) or WACC/comps/DCF valuation (use jp-valuation-wacc-comps). Triggers (JA/ZH): 企業分析, 財務分析, ファンダメンタル分析, 銘柄分析, 決算分析, 収益の質, ROIC, 資本効率, 基本面分析, 公司深度分析, 财报分析, 盈利质量.
+description: "Produce a structured, evidence-backed fundamental equity research teardown of a Japanese listed company (business model, profitability, cash-flow quality, ROIC & capital allocation, guidance track record, credit & EPS dilution) using the time2analyze-edinet MCP server. Use when the user asks for a deep-dive company analysis, fundamental teardown, earnings quality review, or investment research memo on a Japanese stock. Not for M&A due-diligence adjustments (use jp-fdd-qoe-bridge) or WACC/comps/DCF valuation (use jp-valuation-wacc-comps). Triggers (JA/ZH): 企業分析, 財務分析, ファンダメンタル分析, 銘柄分析, 決算分析, 収益の質, ROIC, 資本効率, 基本面分析, 公司深度分析, 财报分析, 盈利质量."
 ---
 
 # Japan Listed Company Fundamental Teardown
@@ -9,7 +9,7 @@ Deliver an institutional-grade fundamental research memo on a Japanese listed co
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
 - No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, FX rates, and US equity prices are available via `get_valuation_market_inputs`.

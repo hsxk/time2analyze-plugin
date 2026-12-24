@@ -1,6 +1,6 @@
 ---
 name: jp-accounting-standards-comparator
-description: Compare Japanese listed companies across different accounting standards (J-GAAP, IFRS, US-GAAP) on an aligned basis using the time2analyze-edinet MCP server. Use when the user compares Japanese peers with mixed accounting standards, asks why operating profit/EBITDA/ROE differs between J-GAAP and IFRS filers, or needs J-GAAP-to-IFRS normalization adjustments. Not for full valuation (use jp-valuation-wacc-comps) or single-company deep dives (use jp-company-fundamental-teardown). Triggers (JA/ZH): 会計基準比較, 日本基準とIFRSの違い, のれん償却, 営業利益の定義, IFRS18, 新リース会計基準, 会计准则差异, 日本准则与IFRS对比, 商誉摊销.
+description: "Compare Japanese listed companies across different accounting standards (J-GAAP, IFRS, US-GAAP) on an aligned basis using the time2analyze-edinet MCP server. Use when the user compares Japanese peers with mixed accounting standards, asks why operating profit/EBITDA/ROE differs between J-GAAP and IFRS filers, or needs J-GAAP-to-IFRS normalization adjustments. Not for full valuation (use jp-valuation-wacc-comps) or single-company deep dives (use jp-company-fundamental-teardown). Triggers (JA/ZH): 会計基準比較, 日本基準とIFRSの違い, のれん償却, 営業利益の定義, IFRS18, 新リース会計基準, 会计准则差异, 日本准则与IFRS对比, 商誉摊销."
 ---
 
 # Japan Accounting Standards Comparator (J-GAAP vs IFRS / US-GAAP)
@@ -9,7 +9,7 @@ Compare Japanese listed companies across accounting frameworks without falling i
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
 - No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, FX rates, and US equity prices are available via `get_valuation_market_inputs`.

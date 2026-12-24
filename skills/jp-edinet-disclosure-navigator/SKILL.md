@@ -1,6 +1,6 @@
 ---
 name: jp-edinet-disclosure-navigator
-description: Navigate Japanese statutory and exchange disclosure documents (YuHo Annual Securities Reports, Semi-Annual Reports, Tanshin earnings releases, Extraordinary Reports, Large Shareholding Reports, Tender Offer filings) and trace verified XBRL/text evidence using the time2analyze-edinet MCP server. Use when the user asks where to find specific Japanese disclosure facts, how EDINET vs TDnet documents differ, or needs source-verified filing lookups and XBRL traceability. Use first when the question is which document or where a fact is disclosed; hand off to the topic skills for analysis. Triggers (JA/ZH): 有価証券報告書, 有報, 半期報告書, 決算短信, 臨時報告書, 訂正報告書, 開示書類, EDINET検索, 有价证券报告书, 披露文件, 公告查找.
+description: "Navigate Japanese statutory and exchange disclosure documents (YuHo Annual Securities Reports, Semi-Annual Reports, Tanshin earnings releases, Extraordinary Reports, Large Shareholding Reports, Tender Offer filings) and trace verified XBRL/text evidence using the time2analyze-edinet MCP server. Use when the user asks where to find specific Japanese disclosure facts, how EDINET vs TDnet documents differ, or needs source-verified filing lookups and XBRL traceability. Use first when the question is which document or where a fact is disclosed; hand off to the topic skills for analysis. Triggers (JA/ZH): 有価証券報告書, 有報, 半期報告書, 決算短信, 臨時報告書, 訂正報告書, 開示書類, EDINET検索, 有价证券报告书, 披露文件, 公告查找."
 ---
 
 # Japan EDINET Disclosure Navigator & Evidence Verification
@@ -9,7 +9,7 @@ Locate the right Japanese disclosure document, resolve filing-regime boundaries,
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
 - No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, FX rates, and US equity prices are available via `get_valuation_market_inputs`.

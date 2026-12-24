@@ -1,6 +1,6 @@
 ---
 name: financial-model-excel-builder
-description: Build live-formula DCF, WACC, EV-to-Equity bridge, 2D sensitivity, and comparable companies Excel workbooks (.xlsx) for Japanese EDINET and US SEC companies using `get_valuation_model_pack` from the time2analyze-edinet MCP server. Use when the user asks to create an Excel financial model, DCF workbook, valuation workpaper, or comps spreadsheet. Triggers (JA/ZH/EN): 財務モデルExcel, DCFエクセル, バリュエーションシート, 生成财务模型Excel, DCF估值表, Excel建模, 估值底稿, financial model excel, dcf workbook, comps xlsx.
+description: "Build live-formula DCF, WACC, EV-to-Equity bridge, 2D sensitivity, and comparable companies Excel workbooks (.xlsx) for Japanese EDINET and US SEC companies using `get_valuation_model_pack` from the time2analyze-edinet MCP server. Use when the user asks to create an Excel financial model, DCF workbook, valuation workpaper, or comps spreadsheet. Triggers (JA/ZH/EN): 財務モデルExcel, DCFエクセル, バリュエーションシート, 生成财务模型Excel, DCF估值表, Excel建模, 估值底稿, financial model excel, dcf workbook, comps xlsx."
 ---
 
 # Live-Formula Financial Model Excel Builder (JP EDINET & US SEC)
@@ -9,7 +9,7 @@ Construct transparent, audit-ready, **100% live-formula** `.xlsx` valuation work
 
 ## Core Guardrails (always apply)
 
-Canonical rules live in `rules/AGENTS.md` (injected at session start by the plugin's SessionStart hook). If they are not in context, apply at least:
+Apply these guardrails on every run:
 
 - Always resolve the target and every peer first with `resolve_entities`, then pass canonical IDs (`edinet_code` or `sec:<10-digit CIK>`) to `get_valuation_model_pack`. Stop and ask the user to confirm on `ambiguous_entity`.
 - **Never hardcode calculated outputs**: every subtotal, margin, UFCF, discount factor, terminal value, EV, equity value, sensitivity cell, and multiple in the `.xlsx` must be a live Excel formula.
