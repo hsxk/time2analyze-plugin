@@ -12,7 +12,7 @@ Execute an evidence-backed Japanese Financial Due Diligence (FDD) screen using `
 Apply these guardrails on every run:
 
 - Resolve the entity first with `resolve_entities`, then pass its `edinet_code` to every later tool; never let a name-accepting tool resolve a short or generic name on its own. Stop and ask the user to pick the company when `data.ambiguous` is true, a `quality_flags` entry has `code: ambiguous_entity`, a tool raises `AMBIGUOUS_ENTITY`, or two or more candidates share the top `confidence`.
-- No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, FX rates, and US equity prices are available via `get_valuation_market_inputs`.
+- No Japanese share prices, Japanese market capitalisation, analyst consensus, or Japanese company earnings guidance are available from the server in this release (TSE/J-Quants is disabled): never fabricate them. Official JGB/US Treasury yields, Damodaran ERP/betas, and official FX rates are available via `get_valuation_market_inputs` (equity share prices for both JP and US are disabled on the public MCP gateway).
 - On a tool error, follow its `recovery.action` / `recovery.instruction`; never repeat an unchanged call when `retryable` is false.
 - Surface material `quality_flags`; treat `null` as unavailable (`—`), never as `0`.
 - Cite filing type, period end date, and the `get_disclosure` `stable_url` link for every material figure; keep filed facts separate from estimates and adjustments.
