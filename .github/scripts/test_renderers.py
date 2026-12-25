@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import argparse
+import importlib.util
 import json
 import pathlib
 import subprocess
@@ -15,6 +17,7 @@ EXCEL_SCRIPT = ROOT / "skills" / "financial-model-excel-builder" / "scripts" / "
 
 DECK_SAMPLE = {
     "data": {
+        "market": "JP",
         "company": {
             "name": "Example Corp",
             "canonical_id": "E00001",
@@ -25,30 +28,48 @@ DECK_SAMPLE = {
             "fiscal_year_end": "2026-03-31",
         },
         "headline_kpis": [
-            {"label": "Revenue", "value": 100e9, "unit": "JPY", "yoy_change": 0.085, "period_end": "2026-03-31"},
-            {"label": "Operating Income", "value": 12e9, "unit": "JPY", "yoy_change": 0.12, "period_end": "2026-03-31"},
-            {"label": "Operating Margin", "value": 0.12, "unit": "ratio", "period_end": "2026-03-31"},
-            {"label": "ROE", "value": 0.11, "unit": "ratio", "period_end": "2026-03-31"},
+            {"metric_key": "net_sales", "label": "Revenue", "value": 100e9, "unit": "JPY", "unit_kind": "currency", "yoy_change": 0.085, "period_end": "2026-03-31"},
+            {"metric_key": "operating_income", "label": "Operating Income", "value": 12e9, "unit": "JPY", "unit_kind": "currency", "yoy_change": 0.12, "period_end": "2026-03-31"},
+            {"metric_key": "operating_margin", "label": "Operating Margin", "value": 0.12, "unit": "fraction", "unit_kind": "pure_ratio", "period_end": "2026-03-31"},
+            {"metric_key": "roe", "label": "ROE", "value": 0.11, "unit": "fraction", "unit_kind": "pure_ratio", "period_end": "2026-03-31"},
         ],
         "financial_trends": {
             "periods": ["2024-03-31", "2025-03-31", "2026-03-31"],
             "series": {
-                "net_sales": [85e9, 92e9, 100e9],
+                "net_sales": [85e9, None, 100e9],
                 "operating_income": [9e9, 10.7e9, 12e9],
                 "operating_margin": [0.106, 0.116, 0.12],
                 "roe": [0.09, 0.10, 0.11],
                 "operating_cf": [11e9, 12.5e9, 14e9],
-                "free_cash_flow": [7e9, 8.2e9, 9.5e9],
+                "fcf": [7e9, 8.2e9, 9.5e9],
             },
+        },
+        "segments": {
+            "market": "JP",
+            "items": [
+                {"segment_name": "Mobility", "fiscal_year": "2026", "revenue": 70e9, "segment_profit": 9e9},
+                {"segment_name": "Zero Rev Unit", "fiscal_year": "2026", "revenue": 0.0, "segment_profit": -1e9},
+            ],
+        },
+        "ownership_and_customers": {
+            "top_holders": [
+                {"shareholder_name": "Example Trust Bank", "shareholding_ratio": 0.30},
+            ],
+            "major_customers": [
+                {"customer_name_raw": "Example Motors", "sales_ratio": 14.2},
+            ],
         },
         "omissions": [{"section": "peers", "reason": "No peer_codes supplied"}],
     },
     "quality_flags": [],
     "sources": [
         {
+            "document_id": "S100XXXX",
+            "document_type": "120",
             "document_type_name": "Annual Securities Report",
-            "period_end": "2026-03-31",
-            "stable_url": "https://time2analyze.com/documents/example",
+            "filed_at": "2026-06-25T15:00:00+09:00",
+            "is_correction": False,
+            "url": "https://time2analyze.com/documents/S100XXXX",
         }
     ],
 }
@@ -71,7 +92,7 @@ VALUATION_SAMPLE = {
                 "operating_income": [9e9, 10.7e9, 12e9],
                 "depreciation_and_amortization": [3.2e9, 3.6e9, 4.0e9],
                 "operating_cf": [11e9, 12.5e9, 14e9],
-                "free_cash_flow": [7e9, 8.2e9, 9.5e9],
+                "fcf": [7e9, 8.2e9, 9.5e9],
                 "capex": [4.0e9, 4.3e9, 4.5e9],
                 "interest_expense": [0.32e9, 0.30e9, 0.27e9],
                 "cash_and_equivalents": [20e9, 22e9, 25e9],
@@ -103,8 +124,8 @@ VALUATION_SAMPLE = {
         },
         "peer_comps": {
             "peers": [
-                {"name": "Peer A", "accounting_standard": "IFRS", "currency": "JPY", "period_end": "2026-03-31", "revenue": 120e9, "ebitda": 18e9, "net_income": 9e9, "market_cap": None, "net_debt": 5e9},
-                {"name": "Peer B", "accounting_standard": "J-GAAP", "currency": "JPY", "period_end": "2026-03-31", "revenue": 50e9, "ebitda": -2e9, "net_income": -3e9, "market_cap": None, "net_debt": 4e9, "exclusion_reason": "Negative EBITDA"},
+                {"name": "Peer A", "accounting_standard": "IFRS", "currency": "JPY", "period_end": "2026-03-31", "net_sales": 120e9, "ebitda": 18e9, "net_income": 9e9, "ebitda_positive": True, "total_debt": 15e9, "cash_and_equivalents": 10e9},
+                {"name": "Peer B", "accounting_standard": "J-GAAP", "currency": "JPY", "period_end": "2026-03-31", "net_sales": 50e9, "ebitda": -2e9, "net_income": -3e9, "ebitda_positive": False, "total_debt": 9e9, "cash_and_equivalents": 5e9, "exclusion_reason": "non_positive_ebitda"},
             ]
         },
         "analyst_inputs_required": [
@@ -115,15 +136,126 @@ VALUATION_SAMPLE = {
     "quality_flags": [],
     "sources": [
         {
+            "document_id": "S100XXXX",
+            "document_type": "120",
             "document_type_name": "Annual Securities Report",
-            "period_end": "2026-03-31",
-            "stable_url": "https://time2analyze.com/documents/example",
+            "filed_at": "2026-06-25T15:00:00+09:00",
+            "is_correction": False,
+            "url": "https://time2analyze.com/documents/S100XXXX",
         }
     ],
 }
 
 
-def main() -> int:
+def _load_deck_module():
+    spec = importlib.util.spec_from_file_location("render_deck", DECK_SCRIPT)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def verify_deck_contracts() -> None:
+    """Stdlib-only checks verifying render_deck.py against live edinet-mcp/edinet-api shapes."""
+    rd = _load_deck_module()
+
+    # Ratio KPI detection (live pure_ratio/fraction plus legacy pure/ratio)
+    assert rd._is_ratio_kpi({"unit_kind": "pure_ratio", "unit": "fraction"})
+    assert rd._is_ratio_kpi({"unit": "pure"})
+    assert rd._is_ratio_kpi({"unit": "ratio"})
+    assert not rd._is_ratio_kpi({"unit_kind": "currency", "unit": "JPY"})
+
+    # Chart series preserve missing points as None and reject NaN/Inf/bool (never fabricating 0)
+    assert rd._chart_series_values([85e9, None, 100e9], 3, divisor=1e9) == [85.0, None, 100.0]
+    assert rd._chart_series_values([0.1, float("nan"), float("inf"), True], 5, scale=100.0) == [10.0, None, None, None, None]
+    assert rd._fmt_num(True, 1.0) == "—"
+    assert rd._fmt_num(float("nan"), 1.0) == "—"
+
+    # JP segments read live revenue / segment_profit / fiscal_year and keep 0.0
+    jp_headers, jp_rows = rd._build_segment_table(
+        DECK_SAMPLE["data"]["segments"], fy_end="2026-03-31", divisor=1e9, unit_lbl="JPY bn"
+    )
+    assert jp_headers == ["Segment", "Period", "Revenue (JPY bn)", "Segment Profit (JPY bn)"]
+    assert jp_rows == [
+        ["Mobility", "2026", "70.0", "9.0"],
+        ["Zero Rev Unit", "2026", "0.0", "-1.0"],
+    ]
+
+    # US segments read live us_segment_tools.py axes / metric_key / periods[].rows[]
+    us_headers, us_rows = rd._build_segment_table(
+        {
+            "market": "US",
+            "breakdowns": [
+                {
+                    "axes": ["Business Segments"],
+                    "metric_key": "net_sales",
+                    "periods": [
+                        {
+                            "period_end": "2025-09-27",
+                            "rows": [
+                                {"name": "iPhone", "value": 200e9},
+                                {"name": "Services", "value": 96e9},
+                            ],
+                        }
+                    ],
+                }
+            ],
+        },
+        fy_end="2025-09-27",
+        divisor=1e9,
+        unit_lbl="USD bn",
+    )
+    assert us_headers[0] == "Breakdown / Member"
+    assert us_rows == [
+        ["Business Segments: iPhone", "2025-09-27", "200", "net_sales"],
+        ["Business Segments: Services", "2025-09-27", "96.0", "net_sales"],
+    ]
+
+    # Shareholders: JP shareholding_ratio is a 0-1 fraction; US percent_of_class is already 0-100 pct
+    assert rd._build_holder_rows([
+        {"shareholder_name": "JP Holder", "shareholding_ratio": 0.30},
+        {"shareholder_name": "Zero Fraction", "shareholding_ratio": 0.0},
+        {"shareholder_name": "Bad Fraction", "shareholding_ratio": float("nan")},
+        {"reporting_person_name": "US Holder", "percent_of_class": 8.5},
+        {"reporting_person_name": "US Zero", "percent_of_class": 0.0},
+    ]) == [
+        ["JP Holder", "30.00%"],
+        ["Zero Fraction", "0.00%"],
+        ["Bad Fraction", "—"],
+        ["US Holder", "8.50%"],
+        ["US Zero", "0.00%"],
+    ]
+
+    # Customers: JP customer_name_raw/sales_ratio and US customer_name/revenue_share_pct (0.0 kept)
+    assert rd._build_customer_rows([
+        {"customer_name_raw": "Example Motors", "sales_ratio": 14.2},
+        {"customer_name": "Combined", "is_group": True, "revenue_share_pct": 0.0},
+        {"customer_name_normalized": "Normalized Co", "sales_ratio": None},
+    ]) == [
+        ["Example Motors", "14.2%"],
+        ["Combined [Combined Group]", "0.0%"],
+        ["Normalized Co", "—"],
+    ]
+
+    # Sources read envelope.py filed_at and url first
+    assert rd._build_source_rows(DECK_SAMPLE["sources"]) == [
+        ["Annual Securities Report", "2026-06-25T15:00:00+09:00", "https://time2analyze.com/documents/S100XXXX"]
+    ]
+    assert rd._build_source_rows([{"form_type": "10-K", "period_end": "2025-09-27", "stable_url": "https://example.com"}]) == [
+        ["10-K", "2025-09-27", "https://example.com"]
+    ]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Verify deliverable renderer contracts and smoke-test outputs.")
+    parser.add_argument("--contracts-only", action="store_true", help="Run stdlib-only contract checks without python-pptx/openpyxl")
+    args = parser.parse_args(argv)
+
+    verify_deck_contracts()
+    if args.contracts_only:
+        print("OK: render_deck.py live MCP contract assertions passed (stdlib-only)")
+        return 0
+
     from openpyxl import load_workbook
     from pptx import Presentation
 
@@ -136,7 +268,7 @@ def main() -> int:
             out_pptx = td / f"deck_{lang}.pptx"
             subprocess.run([sys.executable, str(DECK_SCRIPT), str(deck_json), str(out_pptx), "--lang", lang], check=True)
             prs = Presentation(str(out_pptx))
-            assert len(prs.slides) >= 4, f"Expected >= 4 slides for {lang}, got {len(prs.slides)}"
+            assert len(prs.slides) >= 6, f"Expected >= 6 slides for {lang}, got {len(prs.slides)}"
 
         val_json = td / "val.json"
         val_json.write_text(json.dumps(VALUATION_SAMPLE), encoding="utf-8")
@@ -158,7 +290,7 @@ def main() -> int:
         )
         assert formula_count >= 50, f"Expected >= 50 live formulas, got {formula_count}"
 
-    print(f"OK: render_deck.py (en/ja/zh) and render_valuation_xlsx.py ({len(expected_sheets)} sheets, {formula_count} formulas) passed")
+    print(f"OK: contracts, render_deck.py (en/ja/zh), and render_valuation_xlsx.py ({len(expected_sheets)} sheets, {formula_count} formulas) passed")
     return 0
 
 

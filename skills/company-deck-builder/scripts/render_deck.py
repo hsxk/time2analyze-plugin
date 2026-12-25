@@ -12,29 +12,22 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import pathlib
 import sys
 from typing import Any
 
-from pptx import Presentation
-from pptx.chart.data import CategoryChartData
-from pptx.dml.color import RGBColor
-from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
-from pptx.enum.shapes import MSO_SHAPE
-from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
-from pptx.util import Inches, Pt
-
 # Institutional Navy & Slate palette (aligned with edinet-ui companyProfileDeck.ts)
-C_NAVY = RGBColor(0x10, 0x23, 0x42)
-C_INK = RGBColor(0x11, 0x1E, 0x34)
-C_BLUE = RGBColor(0x23, 0x4A, 0xAB)
-C_TEAL = RGBColor(0x00, 0x84, 0x7D)
-C_AMBER = RGBColor(0xB4, 0x7B, 0x2C)
-C_MUTED = RGBColor(0x53, 0x64, 0x7C)
-C_PAPER = RGBColor(0xF2, 0xF5, 0xFA)
-C_LIGHT_BLUE = RGBColor(0xE8, 0xEF, 0xFC)
-C_LINE = RGBColor(0xD9, 0xE2, 0xEE)
-C_WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+C_NAVY_RGB = (0x10, 0x23, 0x42)
+C_INK_RGB = (0x11, 0x1E, 0x34)
+C_BLUE_RGB = (0x23, 0x4A, 0xAB)
+C_TEAL_RGB = (0x00, 0x84, 0x7D)
+C_AMBER_RGB = (0xB4, 0x7B, 0x2C)
+C_MUTED_RGB = (0x53, 0x64, 0x7C)
+C_PAPER_RGB = (0xF2, 0xF5, 0xFA)
+C_LIGHT_BLUE_RGB = (0xE8, 0xEF, 0xFC)
+C_LINE_RGB = (0xD9, 0xE2, 0xEE)
+C_WHITE_RGB = (0xFF, 0xFF, 0xFF)
 
 FONT_BY_LANG = {
     "en": "Arial",
@@ -79,8 +72,12 @@ COPY = {
 }
 
 
+def _is_finite_number(val: Any) -> bool:
+    return isinstance(val, (int, float)) and not isinstance(val, bool) and math.isfinite(val)
+
+
 def _scale_for_currency(currency: str, values: list[float | None]) -> tuple[float, str]:
-    nums = [abs(v) for v in values if isinstance(v, (int, float))]
+    nums = [abs(v) for v in values if _is_finite_number(v)]
     peak = max(nums) if nums else 0.0
     if currency == "JPY":
         if peak >= 1e11:
@@ -92,14 +89,178 @@ def _scale_for_currency(currency: str, values: list[float | None]) -> tuple[floa
 
 
 def _fmt_num(val: float | None, divisor: float = 1.0, *, is_ratio: bool = False) -> str:
-    if val is None:
+    if not _is_finite_number(val):
         return "—"
     if is_ratio:
         return f"{val * 100:.1f}%"
     scaled = val / divisor
+    if not math.isfinite(scaled):
+        return "—"
     if abs(scaled) >= 100:
         return f"{scaled:,.0f}"
     return f"{scaled:,.1f}"
+
+
+def _is_ratio_kpi(item: dict[str, Any]) -> bool:
+    return item.get("unit_kind") == "pure_ratio" or item.get("unit") in {"fraction", "pure", "ratio"}
+
+
+def _chart_series_values(
+    values: list[Any] | None,
+    period_count: int,
+    *,
+    divisor: float = 1.0,
+    scale: float = 1.0,
+) -> list[float | None]:
+    """Scale chart values while preserving missing points as None (never fabricating 0)."""
+    src = list(values or [])
+    out: list[float | None] = []
+    for i in range(period_count):
+        v = src[i] if i < len(src) else None
+        if not _is_finite_number(v):
+            out.append(None)
+        else:
+            scaled = (v / divisor) * scale
+            out.append(round(scaled, 2) if math.isfinite(scaled) else None)
+    return out
+
+
+def _build_segment_table(
+    segments: dict[str, Any],
+    *,
+    fy_end: str,
+    divisor: float,
+    unit_lbl: str,
+) -> tuple[list[str], list[list[str]]]:
+    seg_rows: list[list[str]] = []
+    if segments.get("market") == "JP":
+        for item in (segments.get("items") or [])[:10]:
+            rev = item.get("revenue")
+            if rev is None:
+                rev = item.get("external_revenue")
+            if rev is None:
+                rev = item.get("sales")
+            profit = item.get("segment_profit")
+            if profit is None:
+                profit = item.get("operating_income")
+            period = item.get("fiscal_year") or item.get("fiscal_year_end") or item.get("period_end") or fy_end
+            seg_rows.append(
+                [
+                    str(item.get("segment_name") or item.get("name") or "—"),
+                    str(period),
+                    _fmt_num(rev, divisor),
+                    _fmt_num(profit, divisor),
+                ]
+            )
+        headers = ["Segment", "Period", f"Revenue ({unit_lbl})", f"Segment Profit ({unit_lbl})"]
+        return headers, seg_rows
+
+    for bd in (segments.get("breakdowns") or [])[:4]:
+        axes = bd.get("axes")
+        bname = " / ".join(str(a) for a in axes) if isinstance(axes, list) and axes else str(
+            bd.get("axis_name") or bd.get("breakdown") or "Segment"
+        )
+        metric = str(bd.get("metric_key") or bd.get("metric") or "—")
+        periods = bd.get("periods")
+        if isinstance(periods, list) and periods:
+            latest_period = periods[0] if isinstance(periods[0], dict) else {}
+            p_end = str(latest_period.get("period_end") or fy_end)
+            for row in (latest_period.get("rows") or [])[:4]:
+                seg_rows.append(
+                    [
+                        f"{bname}: {row.get('name') or row.get('member_name') or '—'}",
+                        p_end,
+                        _fmt_num(row.get("value"), divisor),
+                        metric,
+                    ]
+                )
+        else:
+            for m in (bd.get("members") or [])[:4]:
+                seg_rows.append(
+                    [
+                        f"{bname}: {m.get('member_name') or m.get('name') or '—'}",
+                        str(m.get("period_end") or fy_end),
+                        _fmt_num(m.get("value"), divisor),
+                        metric,
+                    ]
+                )
+    headers = ["Breakdown / Member", "Period End", f"Amount ({unit_lbl})", "Metric"]
+    return headers, seg_rows
+
+
+def _build_holder_rows(top_holders: list[dict[str, Any]]) -> list[list[str]]:
+    """Format JP (shareholding_ratio: 0-1 fraction) and US (percent_of_class: 0-100 pct) holders."""
+    rows: list[list[str]] = []
+    for h in top_holders[:8]:
+        name = (
+            h.get("shareholder_name")
+            or h.get("reporting_person_name")
+            or h.get("owner_name")
+            or "—"
+        )
+        jp_ratio = h.get("shareholding_ratio")
+        pct_val: float | None = None
+        if jp_ratio is not None:
+            pct_val = jp_ratio * 100.0 if _is_finite_number(jp_ratio) else None
+        else:
+            raw_pct = h.get("percent_of_class")
+            if raw_pct is None:
+                raw_pct = h.get("ownership_pct")
+            pct_val = float(raw_pct) if _is_finite_number(raw_pct) else None
+        pct_s = f"{pct_val:.2f}%" if pct_val is not None and math.isfinite(pct_val) else "—"
+        rows.append([str(name), pct_s])
+    return rows
+
+
+def _build_customer_rows(customers: list[dict[str, Any]]) -> list[list[str]]:
+    """Format JP (customer_name_raw / sales_ratio pct) and US (customer_name / revenue_share_pct) rows."""
+    rows: list[list[str]] = []
+    for c in customers[:8]:
+        cname = str(
+            c.get("customer_name")
+            or c.get("customer_name_raw")
+            or c.get("customer_name_normalized")
+            or c.get("name")
+            or "—"
+        )
+        if c.get("is_group"):
+            cname = f"{cname} [Combined Group]"
+        pct = c.get("revenue_share_pct")
+        if pct is None:
+            pct = c.get("sales_ratio")
+        pct_s = f"{pct:.1f}%" if _is_finite_number(pct) else "—"
+        rows.append([cname, pct_s])
+    return rows
+
+
+def _build_source_rows(sources: list[dict[str, Any]]) -> list[list[str]]:
+    rows: list[list[str]] = []
+    for s in sources[:8]:
+        rows.append(
+            [
+                str(s.get("document_type_name") or s.get("form_type") or "Filing"),
+                str(s.get("filed_at") or s.get("period_end") or s.get("submit_date") or "—"),
+                str(s.get("url") or s.get("stable_url") or "—"),
+            ]
+        )
+    return rows
+
+
+def _pptx_palette() -> dict[str, Any]:
+    from pptx.dml.color import RGBColor
+
+    return {
+        "NAVY": RGBColor(*C_NAVY_RGB),
+        "INK": RGBColor(*C_INK_RGB),
+        "BLUE": RGBColor(*C_BLUE_RGB),
+        "TEAL": RGBColor(*C_TEAL_RGB),
+        "AMBER": RGBColor(*C_AMBER_RGB),
+        "MUTED": RGBColor(*C_MUTED_RGB),
+        "PAPER": RGBColor(*C_PAPER_RGB),
+        "LIGHT_BLUE": RGBColor(*C_LIGHT_BLUE_RGB),
+        "LINE": RGBColor(*C_LINE_RGB),
+        "WHITE": RGBColor(*C_WHITE_RGB),
+    }
 
 
 def _add_header_footer(
@@ -112,6 +273,11 @@ def _add_header_footer(
     font_name: str,
     footer_text: str,
 ) -> None:
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.enum.text import PP_ALIGN
+    from pptx.util import Inches, Pt
+
+    pal = _pptx_palette()
     # Chapter kicker
     tb = slide.shapes.add_textbox(Inches(0.55), Inches(0.22), Inches(10.0), Inches(0.26))
     tf = tb.text_frame
@@ -121,7 +287,7 @@ def _add_header_footer(
     p.font.name = font_name
     p.font.size = Pt(8.5)
     p.font.bold = True
-    p.font.color.rgb = C_BLUE
+    p.font.color.rgb = pal["BLUE"]
 
     # Title
     tb2 = slide.shapes.add_textbox(Inches(0.55), Inches(0.46), Inches(12.23), Inches(0.52))
@@ -132,14 +298,14 @@ def _add_header_footer(
     p2.font.name = font_name
     p2.font.size = Pt(20)
     p2.font.bold = True
-    p2.font.color.rgb = C_NAVY
+    p2.font.color.rgb = pal["NAVY"]
 
     # Thin divider rule
     line = slide.shapes.add_shape(
         MSO_SHAPE.RECTANGLE, Inches(0.55), Inches(1.06), Inches(12.23), Inches(0.02)
     )
     line.fill.solid()
-    line.fill.fore_color.rgb = C_LINE
+    line.fill.fore_color.rgb = pal["LINE"]
     line.line.fill.background()
 
     # Footer
@@ -148,7 +314,7 @@ def _add_header_footer(
     fp.text = footer_text
     fp.font.name = font_name
     fp.font.size = Pt(7.5)
-    fp.font.color.rgb = C_MUTED
+    fp.font.color.rgb = pal["MUTED"]
 
     pg = slide.shapes.add_textbox(Inches(11.6), Inches(7.06), Inches(1.18), Inches(0.3))
     pgp = pg.text_frame.paragraphs[0]
@@ -156,7 +322,7 @@ def _add_header_footer(
     pgp.alignment = PP_ALIGN.RIGHT
     pgp.font.name = font_name
     pgp.font.size = Pt(8)
-    pgp.font.color.rgb = C_MUTED
+    pgp.font.color.rgb = pal["MUTED"]
 
 
 def _style_table(
@@ -167,22 +333,26 @@ def _style_table(
     font_name: str,
     right_cols: set[int] | None = None,
 ) -> None:
+    from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+    from pptx.util import Pt
+
+    pal = _pptx_palette()
     right_cols = right_cols or set()
     for c_idx, h in enumerate(headers):
         cell = table.cell(0, c_idx)
         cell.fill.solid()
-        cell.fill.fore_color.rgb = C_NAVY
+        cell.fill.fore_color.rgb = pal["NAVY"]
         cell.vertical_anchor = MSO_ANCHOR.MIDDLE
         p = cell.text_frame.paragraphs[0]
         p.text = h
         p.font.name = font_name
         p.font.size = Pt(8.5)
         p.font.bold = True
-        p.font.color.rgb = C_WHITE
+        p.font.color.rgb = pal["WHITE"]
         p.alignment = PP_ALIGN.RIGHT if c_idx in right_cols else PP_ALIGN.LEFT
 
     for r_idx, row in enumerate(rows, start=1):
-        bg = C_PAPER if r_idx % 2 == 0 else C_WHITE
+        bg = pal["PAPER"] if r_idx % 2 == 0 else pal["WHITE"]
         for c_idx, val in enumerate(row):
             cell = table.cell(r_idx, c_idx)
             cell.fill.solid()
@@ -192,11 +362,27 @@ def _style_table(
             p.text = str(val)
             p.font.name = font_name
             p.font.size = Pt(8.5)
-            p.font.color.rgb = C_INK
+            p.font.color.rgb = pal["INK"]
             p.alignment = PP_ALIGN.RIGHT if c_idx in right_cols else PP_ALIGN.LEFT
 
 
 def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = "en") -> None:
+    from pptx import Presentation
+    from pptx.chart.data import CategoryChartData
+    from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION
+    from pptx.enum.shapes import MSO_SHAPE
+    from pptx.util import Inches, Pt
+
+    pal = _pptx_palette()
+    C_NAVY = pal["NAVY"]
+    C_BLUE = pal["BLUE"]
+    C_TEAL = pal["TEAL"]
+    C_AMBER = pal["AMBER"]
+    C_MUTED = pal["MUTED"]
+    C_PAPER = pal["PAPER"]
+    C_LIGHT_BLUE = pal["LIGHT_BLUE"]
+    C_LINE = pal["LINE"]
+    C_WHITE = pal["WHITE"]
     data = payload.get("data") if isinstance(payload.get("data"), dict) else payload
     sources = payload.get("sources") or []
     quality_flags = payload.get("quality_flags") or []
@@ -324,11 +510,11 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
                 card.line.color.rgb = C_LINE
                 card.line.width = Pt(0.75)
 
-                is_ratio = item.get("unit_kind") == "pure_ratio" or item.get("unit") == "fraction"
+                is_ratio = _is_ratio_kpi(item)
                 val_str = _fmt_num(item.get("value"), 1.0 if is_ratio else divisor, is_ratio=is_ratio)
                 unit_suffix = "" if is_ratio else f" {unit_lbl}"
                 yoy = item.get("yoy_change")
-                yoy_str = f"YoY: {yoy * 100:+.1f}%" if isinstance(yoy, (int, float)) else "YoY: —"
+                yoy_str = f"YoY: {yoy * 100:+.1f}%" if _is_finite_number(yoy) else "YoY: —"
 
                 ctb = slide.shapes.add_textbox(x + Inches(0.22), y + Inches(0.2), Inches(3.5), Inches(1.85))
                 ctf = ctb.text_frame
@@ -357,17 +543,18 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             rev_vals = series.get("net_sales") or []
             ebit_vals = series.get("operating_income") or []
             divisor, unit_lbl = _scale_for_currency(currency, rev_vals)
+            period_count = len(periods)
 
             # Left panel: native clustered column chart (Revenue & Operating Income)
             chart_data = CategoryChartData()
             chart_data.categories = periods
             chart_data.add_series(
                 f"Revenue ({unit_lbl})",
-                [round(v / divisor, 2) if v is not None else 0 for v in rev_vals],
+                _chart_series_values(rev_vals, period_count, divisor=divisor),
             )
             chart_data.add_series(
                 f"Operating Income ({unit_lbl})",
-                [round(v / divisor, 2) if v is not None else 0 for v in ebit_vals],
+                _chart_series_values(ebit_vals, period_count, divisor=divisor),
             )
             chart = slide.shapes.add_chart(
                 XL_CHART_TYPE.COLUMN_CLUSTERED,
@@ -393,11 +580,11 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             m_data.categories = periods
             m_data.add_series(
                 "Operating Margin (%)",
-                [round(v * 100, 2) if v is not None else 0 for v in om_vals],
+                _chart_series_values(om_vals, period_count, scale=100.0),
             )
             m_data.add_series(
                 "ROE (%)",
-                [round(v * 100, 2) if v is not None else 0 for v in roe_vals],
+                _chart_series_values(roe_vals, period_count, scale=100.0),
             )
             m_chart = slide.shapes.add_chart(
                 XL_CHART_TYPE.LINE_MARKERS,
@@ -423,7 +610,8 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             headers = [f"Metric ({unit_lbl} / %)"] + periods
             table_rows: list[list[str]] = []
             for label, key, is_ratio in rows_spec:
-                vals = series.get(key) or [None] * len(periods)
+                raw_vals = list(series.get(key) or [])
+                vals = raw_vals[:period_count] + [None] * max(0, period_count - len(raw_vals))
                 table_rows.append(
                     [label]
                     + [_fmt_num(v, 1.0 if is_ratio else divisor, is_ratio=is_ratio) for v in vals]
@@ -446,31 +634,9 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
 
         elif kind == "segments":
             divisor, unit_lbl = _scale_for_currency(currency, series.get("net_sales") or [])
-            seg_rows: list[list[str]] = []
-            if segments.get("market") == "JP":
-                for item in (segments.get("items") or [])[:10]:
-                    seg_rows.append(
-                        [
-                            str(item.get("segment_name") or item.get("name") or "—"),
-                            str(item.get("fiscal_year_end") or fy_end),
-                            _fmt_num(item.get("sales"), divisor),
-                            _fmt_num(item.get("operating_income"), divisor),
-                        ]
-                    )
-                headers = ["Segment", "Period End", f"Sales ({unit_lbl})", f"Operating Income ({unit_lbl})"]
-            else:
-                for bd in (segments.get("breakdowns") or [])[:4]:
-                    bname = str(bd.get("axis_name") or bd.get("breakdown") or "Segment")
-                    for m in (bd.get("members") or [])[:4]:
-                        seg_rows.append(
-                            [
-                                f"{bname}: {m.get('member_name') or m.get('name') or '—'}",
-                                str(m.get("period_end") or fy_end),
-                                _fmt_num(m.get("value"), divisor),
-                                str(bd.get("metric") or "—"),
-                            ]
-                        )
-                headers = ["Breakdown / Member", "Period End", f"Amount ({unit_lbl})", "Metric"]
+            headers, seg_rows = _build_segment_table(
+                segments, fy_end=fy_end, divisor=divisor, unit_lbl=unit_lbl
+            )
             if seg_rows:
                 tbl = slide.shapes.add_table(
                     len(seg_rows) + 1,
@@ -484,25 +650,13 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
 
         elif kind == "own_cust":
             if top_holders:
-                h_rows = []
-                for h in top_holders[:8]:
-                    name = h.get("shareholder_name") or h.get("owner_name") or "—"
-                    pct = h.get("shareholding_ratio") or h.get("ownership_pct")
-                    pct_s = f"{pct:.2f}%" if isinstance(pct, (int, float)) else "—"
-                    h_rows.append([str(name), pct_s])
+                h_rows = _build_holder_rows(top_holders)
                 tbl = slide.shapes.add_table(
                     len(h_rows) + 1, 2, Inches(0.55), Inches(1.35), Inches(5.9), Inches(4.6)
                 ).table
                 _style_table(tbl, ["Top Shareholders", "Share %"], h_rows, font_name=font_name, right_cols={1})
             if customers:
-                c_rows = []
-                for c in customers[:8]:
-                    cname = str(c.get("customer_name") or c.get("name") or "—")
-                    if c.get("is_group"):
-                        cname = f"{cname} [Combined Group]"
-                    pct = c.get("revenue_share_pct") or c.get("sales_ratio")
-                    pct_s = f"{pct:.1f}%" if isinstance(pct, (int, float)) else "—"
-                    c_rows.append([cname, pct_s])
+                c_rows = _build_customer_rows(customers)
                 tbl = slide.shapes.add_table(
                     len(c_rows) + 1, 2, Inches(6.85), Inches(1.35), Inches(5.9), Inches(4.6)
                 ).table
@@ -550,15 +704,7 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
                 rp.font.color.rgb = C_AMBER
 
         elif kind == "sources":
-            s_rows = []
-            for s in sources[:8]:
-                s_rows.append(
-                    [
-                        str(s.get("document_type_name") or s.get("form_type") or "Filing"),
-                        str(s.get("period_end") or s.get("submit_date") or "—"),
-                        str(s.get("url") or s.get("stable_url") or "—"),
-                    ]
-                )
+            s_rows = _build_source_rows(sources)
             if s_rows:
                 tbl = slide.shapes.add_table(
                     len(s_rows) + 1, 3, Inches(0.55), Inches(1.3), Inches(12.23), Inches(3.4)
