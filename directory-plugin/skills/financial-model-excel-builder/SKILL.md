@@ -13,10 +13,10 @@ Apply these guardrails on every run:
 
 - Always resolve the target and every peer first with `resolve_entities`, then pass canonical IDs (`edinet_code` or `sec:<10-digit CIK>`) to `get_valuation_model_pack`. Stop and ask the user to confirm on `ambiguous_entity`.
 - **Never hardcode calculated outputs**: every subtotal, margin, UFCF, discount factor, terminal value, EV, equity value, sensitivity cell, and multiple in the `.xlsx` must be a live Excel formula.
-- **Never treat missing inputs as zero**: inputs that filings cannot provide (such as `terminal_growth`, `normalized_cash_tax_rate`, or Japanese share price/market cap listed in `data.analyst_inputs_required`) must stay **blank, unlocked input cells** (formatted with light-blue input shading) and be counted on the `Checks` sheet—never defaulted to `0`.
+- **Never treat missing inputs as zero**: inputs that filings cannot provide (such as `terminal_growth`, `normalized_cash_tax_rate`, `diluted_shares` if absent, or JP/US equity share prices and market caps listed in `data.analyst_inputs_required`) must stay **blank, unlocked input cells** (formatted with light-blue input shading) and be counted on the `Checks` sheet—never defaulted to `0`.
 - **Never mix currencies or periods silently**: if `ev_to_equity_bridge.period_mismatch_warning` is true, display both `balance_sheet_date` and `flow_period_end` prominently on `Bridge` and `Checks`.
-- **Mandatory non-positive EBITDA exclusion**: on `PeerComps`, use an Excel `IF(EBITDA<=0, "", EV/EBITDA)` formula so zero or negative EBITDA never renders `0.0x` or negative multiples, and copy `exclusion_reason` to the Notes column.
-- Cite `stable_url` filing links on the `Sources` sheet; never fabricate Japanese share prices, market caps, or analyst consensus.
+- **Mandatory non-positive EBITDA, WACC <= g, and error guards**: wrap calculated formulas in `IFERROR(..., "")` so blank inputs, zero/null share prices, `WACC <= g` sensitivity cells, or missing debt/beta inputs never render `#DIV/0!`, `#VALUE!`, or `#REF!`. On `PeerComps`, blank `EV/EBITDA` whenever `EBITDA <= 0` and `P/E` whenever `Net Income <= 0`, and copy `exclusion_reason` to the Notes column. On `WACC`, allow `0%` target debt weight to resolve cleanly to Cost of Equity even when observed `Kd` is blank.
+- Cite `stable_url` filing links on the `Sources` sheet; equity share prices (JP & US) and market caps are disabled on the public MCP and must be user-supplied—never fabricate share prices, market caps, or analyst consensus.
 
 ## Required Tool Workflow
 

@@ -147,6 +147,117 @@ VALUATION_SAMPLE = {
 }
 
 
+DECK_EDGE_CASE_SAMPLE = {
+    "data": {
+        "market": "JP",
+        "company": {
+            "name": "Very Long Global Industrial Holdings & Consolidated Technologies International Corporation KK (Extraordinary Restructuring Group)",
+            "canonical_id": "E99999",
+            "ticker": "9999.T",
+            "market": "JP",
+            "accounting_standard": "J-GAAP",
+            "currency": "JPY",
+            "fiscal_year_end": "2026-03-31",
+        },
+        "headline_kpis": [
+            {"metric_key": "net_sales", "label": "Consolidated Net Sales & Operating Revenue (Extremely Long Label)", "value": None, "unit": "JPY", "unit_kind": "currency", "yoy_change": None, "period_end": "2026-03-31"},
+            {"metric_key": "ebitda", "label": "EBITDA", "value": -4.5e9, "unit": "JPY", "unit_kind": "currency", "yoy_change": -0.45, "period_end": "2026-03-31"},
+            {"metric_key": "operating_margin", "label": "Operating Margin", "value": -0.185, "unit": "fraction", "unit_kind": "pure_ratio", "period_end": "2026-03-31"},
+        ],
+        "financial_trends": {
+            "periods": ["2024-03-31", "2025-03-31", "2026-03-31"],
+            "series": {
+                "net_sales": [None, 30e9, 25e9],
+                "operating_income": [-2e9, -3.5e9, -4.6e9],
+                "net_income": [-3e9, -4.1e9, -5.2e9],
+                "operating_margin": [None, -0.117, -0.184],
+                "roe": [-0.08, -0.12, None],
+                "operating_cf": [-1e9, None, -2.5e9],
+                "fcf": [-2e9, -3e9, -4e9],
+            },
+        },
+        # Empty segments dict should NOT emit a blank slide
+        "segments": {"market": "JP", "items": []},
+        "ownership_and_customers": {"top_holders": [], "major_customers": []},
+        "peers_and_industry": {
+            "peer_rows": [
+                {"name": "Very Long Peer Company Name Exceeding Typical Table Column Width Corp", "accounting_standard": "IFRS", "currency": None, "net_sales": None, "ebitda": -3.2e9, "ebitda_positive": False},
+            ]
+        },
+        "risk_and_disclosures": {"risk": {"observed_flags": ["going_concern_note", "material_weakness_icfr"]}},
+        "fx": None,
+        "omissions": [{"section": "segments", "reason": "No segment table disclosed"}],
+    },
+    "quality_flags": [{"code": "partial_result", "message": "Some historical series values are null."}],
+    "sources": [],
+}
+
+VALUATION_EDGE_CASE_SAMPLE = {
+    "data": {
+        "target": {
+            "name": "Distressed Zero-Debt Corp",
+            "canonical_id": "E99999",
+            "market": "JP",
+            "currency": "JPY",
+            "accounting_standard": "J-GAAP",
+            "latest_fy_end": "2026-03-31",
+            "latest_bs_date": "2025-12-31",
+        },
+        "historical_drivers": {
+            "periods": ["2024-03-31", "2025-03-31", "2026-03-31"],
+            "series": {
+                "net_sales": [28e9, 26e9, 24e9],
+                "operating_income": [-1e9, -2.5e9, -3.2e9],
+                "depreciation_and_amortization": [1.0e9, 1.0e9, 0.9e9],
+                "operating_cf": [-0.5e9, None, -1.8e9],
+                "fcf": [-1.2e9, -2.0e9, -2.5e9],
+                "interest_expense": [None, None, None],
+                "cash_and_equivalents": [None, 5e9, None],
+                "total_debt": [None, None, None],
+                "equity": [15e9, 12e9, 9e9],
+            },
+        },
+        "dcf_seeds": {
+            "revenue_growth_cagr": -0.05,
+            "ebit_margin_median": -0.10,
+            "da_margin_median": 0.04,
+            "capex_margin_median": None,
+            "nwc_margin_median": None,
+        },
+        "wacc_market_inputs": {
+            "risk_free_10y": 0.012,
+            "equity_risk_premium": 0.055,
+            "bottom_up_levered_beta": None,
+            "observed_pre_tax_cost_of_debt": None,
+            "latest_equity_price": {"close": 0},
+        },
+        "ev_to_equity_bridge": {
+            "balance_sheet_date": "2025-12-31",
+            "flow_period_end": "2026-03-31",
+            "period_mismatch_warning": True,
+            "cash_and_equivalents": {"value": None, "period_end": "2025-12-31"},
+            "total_debt": {"value": None, "period_end": "2025-12-31"},
+            "diluted_shares": {"value": 0, "period_end": "2025-12-31"},
+        },
+        "peer_comps": {
+            "peers": [
+                {"name": "Loss Peer", "accounting_standard": "J-GAAP", "currency": "JPY", "period_end": "2026-03-31", "net_sales": 20e9, "ebitda": -5e9, "net_income": -6e9, "ebitda_positive": False, "total_debt": None, "cash_and_equivalents": None},
+                {"name": "Zero EBITDA Peer", "accounting_standard": "IFRS", "currency": "JPY", "period_end": "2026-03-31", "net_sales": 10e9, "ebitda": 0.0, "net_income": 0.0, "ebitda_positive": False, "total_debt": 2e9, "cash_and_equivalents": 1e9},
+            ]
+        },
+    },
+    "quality_flags": [{"code": "comparability_limitation", "message": "Negative EBITDA peers excluded."}],
+    "sources": [
+        {
+            "document_id": "S100YYYY",
+            "document_type_name": "Annual Securities Report",
+            "filed_at": "2026-06-25T15:00:00+09:00",
+            "url": "https://time2analyze.com/documents/S100YYYY",
+        }
+    ],
+}
+
+
 def _load_deck_module():
     spec = importlib.util.spec_from_file_location("render_deck", DECK_SCRIPT)
     assert spec and spec.loader
@@ -245,6 +356,22 @@ def verify_deck_contracts() -> None:
         ["10-K", "2025-09-27", "https://example.com"]
     ]
 
+    # Truncation and localization contracts
+    assert rd._truncate("A" * 100, 20).endswith("…") and len(rd._truncate("A" * 100, 20)) == 20
+    ja_headers, _ = rd._build_segment_table(
+        DECK_SAMPLE["data"]["segments"], fy_end="2026-03-31", divisor=1e9, unit_lbl="JPY bn", lang="ja"
+    )
+    assert ja_headers[0] == "セグメント"
+    zh_headers, _ = rd._build_segment_table(
+        DECK_SAMPLE["data"]["segments"], fy_end="2026-03-31", divisor=1e9, unit_lbl="JPY bn", lang="zh"
+    )
+    assert zh_headers[0] == "业务分部"
+    # Empty segments dict returns zero rows
+    _, empty_seg_rows = rd._build_segment_table(
+        {"market": "JP", "items": []}, fy_end="2026-03-31", divisor=1e9, unit_lbl="JPY bn"
+    )
+    assert empty_seg_rows == []
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Verify deliverable renderer contracts and smoke-test outputs.")
@@ -270,6 +397,16 @@ def main(argv: list[str] | None = None) -> int:
             prs = Presentation(str(out_pptx))
             assert len(prs.slides) >= 6, f"Expected >= 6 slides for {lang}, got {len(prs.slides)}"
 
+        # Edge-case deck: missing/empty segments, negative EBITDA/margins, null FX/metrics, long names
+        edge_deck_json = td / "deck_edge.json"
+        edge_deck_json.write_text(json.dumps(DECK_EDGE_CASE_SAMPLE), encoding="utf-8")
+        for lang in ("en", "ja", "zh"):
+            out_edge_pptx = td / f"deck_edge_{lang}.pptx"
+            subprocess.run([sys.executable, str(DECK_SCRIPT), str(edge_deck_json), str(out_edge_pptx), "--lang", lang], check=True)
+            prs_edge = Presentation(str(out_edge_pptx))
+            # cover + exec + trends + peers_risk + sources = 5 (empty segments & empty own_cust skipped)
+            assert len(prs_edge.slides) == 5, f"Expected 5 slides for edge {lang}, got {len(prs_edge.slides)}"
+
         val_json = td / "val.json"
         val_json.write_text(json.dumps(VALUATION_SAMPLE), encoding="utf-8")
         out_xlsx = td / "model.xlsx"
@@ -281,6 +418,20 @@ def main(argv: list[str] | None = None) -> int:
         ws_a = wb["Assumptions"]
         assert ws_a["B11"].value is None, "Normalized Cash Tax Rate must stay blank"
         assert ws_a["B12"].value is None, "Terminal Growth Rate must stay blank"
+        assert ws_a["B14"].value is None, "Null share price must stay blank"
+        # Verify D&A alias picked up in Historical and Sources reads filed_at
+        assert wb["Historical"]["B7"].value is not None, "Historical D&A should read depreciation_and_amortization"
+        assert "2026-06-25" in str(wb["Sources"]["B5"].value), "Sources should display filed_at"
+        # Verify Sensitivity cells guard WACC <= g with IFERROR
+        sens_formula = str(wb["Sensitivity"]["B5"].value)
+        assert sens_formula.startswith("=IFERROR(") and "<=" in sens_formula, f"Expected IFERROR WACC<=g guard, got {sens_formula}"
+        # Verify zero Excel error tokens in any cell
+        excel_errors = ("#DIV/0!", "#VALUE!", "#REF!", "#NAME?", "#N/A", "#NUM!")
+        for ws in wb.worksheets:
+            for row in ws.iter_rows(values_only=True):
+                for v in row:
+                    if isinstance(v, str):
+                        assert not any(err in v for err in excel_errors), f"Found Excel error token in {ws.title}: {v}"
         formula_count = sum(
             1
             for ws in wb.worksheets
@@ -290,7 +441,28 @@ def main(argv: list[str] | None = None) -> int:
         )
         assert formula_count >= 50, f"Expected >= 50 live formulas, got {formula_count}"
 
-    print(f"OK: contracts, render_deck.py (en/ja/zh), and render_valuation_xlsx.py ({len(expected_sheets)} sheets, {formula_count} formulas) passed")
+        # Edge-case valuation: negative EBITDA, missing beta/debt/cash, zero share price & diluted shares, period mismatch
+        edge_val_json = td / "val_edge.json"
+        edge_val_json.write_text(json.dumps(VALUATION_EDGE_CASE_SAMPLE), encoding="utf-8")
+        out_edge_xlsx = td / "model_edge.xlsx"
+        subprocess.run([sys.executable, str(EXCEL_SCRIPT), str(edge_val_json), str(out_edge_xlsx)], check=True)
+        wb_edge = load_workbook(str(out_edge_xlsx), data_only=False)
+        assert wb_edge.sheetnames == expected_sheets
+        assert wb_edge["Assumptions"]["B14"].value is None, "Zero share price must be treated as blank"
+        assert wb_edge["Bridge"]["B12"].value is None, "Zero diluted shares must be treated as blank"
+        assert wb_edge["WACC"]["B7"].value is None, "Missing beta must stay blank"
+        assert wb_edge["WACC"]["B9"].value is None, "Missing Kd must stay blank"
+        assert "B11=0" in str(wb_edge["WACC"]["B13"].value), "WACC must handle 0% debt weight when Kd is blank"
+        assert wb_edge["PeerComps"]["N5"].value == "non_positive_ebitda", "Negative EBITDA peer must be flagged"
+        assert wb_edge["PeerComps"]["N6"].value == "non_positive_ebitda", "Zero EBITDA peer must be flagged"
+        assert wb_edge["Checks"]["B8"].value == "MISMATCH", "Period mismatch must be flagged on Checks"
+        for ws in wb_edge.worksheets:
+            for row in ws.iter_rows(values_only=True):
+                for v in row:
+                    if isinstance(v, str):
+                        assert not any(err in v for err in excel_errors), f"Found Excel error token in edge {ws.title}: {v}"
+
+    print(f"OK: contracts, render_deck.py (en/ja/zh + edge cases), and render_valuation_xlsx.py ({len(expected_sheets)} sheets, {formula_count} formulas + edge cases) passed")
     return 0
 
 
