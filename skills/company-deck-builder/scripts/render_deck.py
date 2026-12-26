@@ -46,6 +46,43 @@ COPY = {
         "sources": "Data Sources, Quality Flags & Omissions",
         "footer": "Source: Statutory EDINET / SEC filings via Time2Analyze (latest corrected basis)",
         "no_data": "—",
+        "meta_market": "Market",
+        "meta_standard": "Accounting Standard",
+        "meta_fy_end": "Latest FY End",
+        "meta_currency": "Currency",
+        "yoy": "YoY",
+        "fy_prefix": "FY",
+        "no_kpis": "No headline KPIs disclosed in this data pack.",
+        "rev": "Revenue",
+        "ebit": "Operating Income",
+        "net_income": "Net Income",
+        "ocf": "Operating CF",
+        "fcf": "Free Cash Flow",
+        "op_margin_pct": "Operating Margin (%)",
+        "roe": "ROE",
+        "roe_pct": "ROE (%)",
+        "metric": "Metric",
+        "seg_col": "Segment",
+        "period_col": "Period",
+        "seg_profit_col": "Segment Profit",
+        "breakdown_col": "Breakdown / Member",
+        "period_end_col": "Period End",
+        "amount_col": "Amount",
+        "top_holders": "Top Shareholders",
+        "share_pct": "Share %",
+        "major_customers": "Major Customers (>=10%)",
+        "rev_pct": "Revenue %",
+        "combined_group": "[Combined Group]",
+        "peer_col": "Peer",
+        "standard_col": "Standard",
+        "ebitda_col": "EBITDA",
+        "comps_note_col": "Comps Note",
+        "non_pos_ebitda": "Non-positive EBITDA",
+        "risk_flags_prefix": "Observed Risk Flags",
+        "filing_type": "Filing Type",
+        "date_period": "Date / Period",
+        "evidence_url": "Stable Evidence URL",
+        "omissions_hdr": "Omissions & Quality Disclosures (Value Basis: latest_corrected)",
     },
     "ja": {
         "kicker": "企業概要ブリーフィング",
@@ -57,6 +94,43 @@ COPY = {
         "sources": "出典・品質フラグ・未掲載項目",
         "footer": "出所：EDINET / SEC 法定開示データ（Time2Analyze 経由・最新訂正反映ベース）",
         "no_data": "—",
+        "meta_market": "市場",
+        "meta_standard": "会計基準",
+        "meta_fy_end": "最新決算期末",
+        "meta_currency": "通貨",
+        "yoy": "前年比",
+        "fy_prefix": "期末",
+        "no_kpis": "本データパックに掲載可能な主要KPIはありません。",
+        "rev": "売上高",
+        "ebit": "営業利益",
+        "net_income": "当期純利益",
+        "ocf": "営業CF",
+        "fcf": "フリーCF",
+        "op_margin_pct": "営業利益率 (%)",
+        "roe": "ROE",
+        "roe_pct": "ROE (%)",
+        "metric": "指標",
+        "seg_col": "セグメント",
+        "period_col": "会計期間",
+        "seg_profit_col": "セグメント利益",
+        "breakdown_col": "内訳 / 項目",
+        "period_end_col": "期末日",
+        "amount_col": "金額",
+        "top_holders": "大株主上位",
+        "share_pct": "持株比率",
+        "major_customers": "主要顧客（売上高10%以上）",
+        "rev_pct": "売上比率",
+        "combined_group": "[合算グループ]",
+        "peer_col": "比較企業",
+        "standard_col": "会計基準",
+        "ebitda_col": "EBITDA",
+        "comps_note_col": "比較注記",
+        "non_pos_ebitda": "EBITDA非正値",
+        "risk_flags_prefix": "観測されたリスクシグナル",
+        "filing_type": "提出書類",
+        "date_period": "提出日 / 期末",
+        "evidence_url": "出典URL",
+        "omissions_hdr": "未掲載項目・品質注記（最新訂正反映ベース）",
     },
     "zh": {
         "kicker": "公司概览简报",
@@ -68,8 +142,52 @@ COPY = {
         "sources": "数据来源、质量标记与缺失说明",
         "footer": "来源：EDINET / SEC 法定披露数据（经由 Time2Analyze · 最新更正口径）",
         "no_data": "—",
+        "meta_market": "市场",
+        "meta_standard": "会计准则",
+        "meta_fy_end": "最新财年末",
+        "meta_currency": "币种",
+        "yoy": "同比",
+        "fy_prefix": "财年",
+        "no_kpis": "当前数据包中暂无可披露的核心KPI。",
+        "rev": "营业收入",
+        "ebit": "营业利润",
+        "net_income": "净利润",
+        "ocf": "经营现金流",
+        "fcf": "自由现金流",
+        "op_margin_pct": "营业利润率 (%)",
+        "roe": "ROE",
+        "roe_pct": "ROE (%)",
+        "metric": "指标",
+        "seg_col": "业务分部",
+        "period_col": "期间",
+        "seg_profit_col": "分部利润",
+        "breakdown_col": "拆分维度 / 成员",
+        "period_end_col": "期末日",
+        "amount_col": "金额",
+        "top_holders": "主要股东",
+        "share_pct": "持股比例",
+        "major_customers": "主要客户（占比≥10%）",
+        "rev_pct": "收入占比",
+        "combined_group": "[合并组别]",
+        "peer_col": "同业公司",
+        "standard_col": "准则",
+        "ebitda_col": "EBITDA",
+        "comps_note_col": "对比备注",
+        "non_pos_ebitda": "EBITDA非正值",
+        "risk_flags_prefix": "已观测风险信号",
+        "filing_type": "申报文件类型",
+        "date_period": "披露日期 / 期末",
+        "evidence_url": "稳定溯源链接",
+        "omissions_hdr": "缺失说明与质量披露（口径：最新更正）",
     },
 }
+
+
+def _truncate(text: Any, max_len: int) -> str:
+    s = " ".join(str(text or "").split())
+    if len(s) <= max_len:
+        return s
+    return s[: max(1, max_len - 1)].rstrip() + "…"
 
 
 def _is_finite_number(val: Any) -> bool:
@@ -126,15 +244,21 @@ def _chart_series_values(
 
 
 def _build_segment_table(
-    segments: dict[str, Any],
+    segments: dict[str, Any] | None,
     *,
     fy_end: str,
     divisor: float,
     unit_lbl: str,
+    lang: str = "en",
 ) -> tuple[list[str], list[list[str]]]:
+    copy = COPY.get(lang, COPY["en"])
+    if not isinstance(segments, dict):
+        return [copy["seg_col"], copy["period_col"], f"{copy['rev']} ({unit_lbl})", f"{copy['seg_profit_col']} ({unit_lbl})"], []
     seg_rows: list[list[str]] = []
     if segments.get("market") == "JP":
         for item in (segments.get("items") or [])[:10]:
+            if not isinstance(item, dict):
+                continue
             rev = item.get("revenue")
             if rev is None:
                 rev = item.get("external_revenue")
@@ -146,19 +270,26 @@ def _build_segment_table(
             period = item.get("fiscal_year") or item.get("fiscal_year_end") or item.get("period_end") or fy_end
             seg_rows.append(
                 [
-                    str(item.get("segment_name") or item.get("name") or "—"),
+                    _truncate(item.get("segment_name") or item.get("name") or "—", 52),
                     str(period),
                     _fmt_num(rev, divisor),
                     _fmt_num(profit, divisor),
                 ]
             )
-        headers = ["Segment", "Period", f"Revenue ({unit_lbl})", f"Segment Profit ({unit_lbl})"]
+        headers = [
+            copy["seg_col"],
+            copy["period_col"],
+            f"{copy['rev']} ({unit_lbl})",
+            f"{copy['seg_profit_col']} ({unit_lbl})",
+        ]
         return headers, seg_rows
 
     for bd in (segments.get("breakdowns") or [])[:4]:
+        if not isinstance(bd, dict):
+            continue
         axes = bd.get("axes")
-        bname = " / ".join(str(a) for a in axes) if isinstance(axes, list) and axes else str(
-            bd.get("axis_name") or bd.get("breakdown") or "Segment"
+        bname = " / ".join(str(a) for a in axes if a is not None) if isinstance(axes, list) and axes else str(
+            bd.get("axis_name") or bd.get("breakdown") or copy["seg_col"]
         )
         metric = str(bd.get("metric_key") or bd.get("metric") or "—")
         periods = bd.get("periods")
@@ -166,9 +297,11 @@ def _build_segment_table(
             latest_period = periods[0] if isinstance(periods[0], dict) else {}
             p_end = str(latest_period.get("period_end") or fy_end)
             for row in (latest_period.get("rows") or [])[:4]:
+                if not isinstance(row, dict):
+                    continue
                 seg_rows.append(
                     [
-                        f"{bname}: {row.get('name') or row.get('member_name') or '—'}",
+                        _truncate(f"{bname}: {row.get('name') or row.get('member_name') or '—'}", 52),
                         p_end,
                         _fmt_num(row.get("value"), divisor),
                         metric,
@@ -176,22 +309,28 @@ def _build_segment_table(
                 )
         else:
             for m in (bd.get("members") or [])[:4]:
+                if not isinstance(m, dict):
+                    continue
                 seg_rows.append(
                     [
-                        f"{bname}: {m.get('member_name') or m.get('name') or '—'}",
+                        _truncate(f"{bname}: {m.get('member_name') or m.get('name') or '—'}", 52),
                         str(m.get("period_end") or fy_end),
                         _fmt_num(m.get("value"), divisor),
                         metric,
                     ]
                 )
-    headers = ["Breakdown / Member", "Period End", f"Amount ({unit_lbl})", "Metric"]
-    return headers, seg_rows
+        if len(seg_rows) >= 10:
+            break
+    headers = [copy["breakdown_col"], copy["period_end_col"], f"{copy['amount_col']} ({unit_lbl})", copy["metric"]]
+    return headers, seg_rows[:10]
 
 
 def _build_holder_rows(top_holders: list[dict[str, Any]]) -> list[list[str]]:
     """Format JP (shareholding_ratio: 0-1 fraction) and US (percent_of_class: 0-100 pct) holders."""
     rows: list[list[str]] = []
     for h in top_holders[:8]:
+        if not isinstance(h, dict):
+            continue
         name = (
             h.get("shareholder_name")
             or h.get("reporting_person_name")
@@ -208,14 +347,17 @@ def _build_holder_rows(top_holders: list[dict[str, Any]]) -> list[list[str]]:
                 raw_pct = h.get("ownership_pct")
             pct_val = float(raw_pct) if _is_finite_number(raw_pct) else None
         pct_s = f"{pct_val:.2f}%" if pct_val is not None and math.isfinite(pct_val) else "—"
-        rows.append([str(name), pct_s])
+        rows.append([_truncate(name, 42), pct_s])
     return rows
 
 
-def _build_customer_rows(customers: list[dict[str, Any]]) -> list[list[str]]:
+def _build_customer_rows(customers: list[dict[str, Any]], *, lang: str = "en") -> list[list[str]]:
     """Format JP (customer_name_raw / sales_ratio pct) and US (customer_name / revenue_share_pct) rows."""
+    copy = COPY.get(lang, COPY["en"])
     rows: list[list[str]] = []
     for c in customers[:8]:
+        if not isinstance(c, dict):
+            continue
         cname = str(
             c.get("customer_name")
             or c.get("customer_name_raw")
@@ -224,7 +366,9 @@ def _build_customer_rows(customers: list[dict[str, Any]]) -> list[list[str]]:
             or "—"
         )
         if c.get("is_group"):
-            cname = f"{cname} [Combined Group]"
+            cname = f"{_truncate(cname, 30)} {copy['combined_group']}"
+        else:
+            cname = _truncate(cname, 42)
         pct = c.get("revenue_share_pct")
         if pct is None:
             pct = c.get("sales_ratio")
@@ -235,12 +379,14 @@ def _build_customer_rows(customers: list[dict[str, Any]]) -> list[list[str]]:
 
 def _build_source_rows(sources: list[dict[str, Any]]) -> list[list[str]]:
     rows: list[list[str]] = []
-    for s in sources[:8]:
+    for s in sources[:6]:
+        if not isinstance(s, dict):
+            continue
         rows.append(
             [
-                str(s.get("document_type_name") or s.get("form_type") or "Filing"),
-                str(s.get("filed_at") or s.get("period_end") or s.get("submit_date") or "—"),
-                str(s.get("url") or s.get("stable_url") or "—"),
+                _truncate(s.get("document_type_name") or s.get("form_type") or "Filing", 36),
+                _truncate(s.get("filed_at") or s.get("period_end") or s.get("submit_date") or "—", 28),
+                _truncate(s.get("url") or s.get("stable_url") or "—", 68),
             ]
         )
     return rows
@@ -279,11 +425,11 @@ def _add_header_footer(
 
     pal = _pptx_palette()
     # Chapter kicker
-    tb = slide.shapes.add_textbox(Inches(0.55), Inches(0.22), Inches(10.0), Inches(0.26))
+    tb = slide.shapes.add_textbox(Inches(0.55), Inches(0.22), Inches(11.5), Inches(0.26))
     tf = tb.text_frame
     tf.word_wrap = True
     p = tf.paragraphs[0]
-    p.text = chapter.upper()
+    p.text = _truncate(chapter, 72).upper()
     p.font.name = font_name
     p.font.size = Pt(8.5)
     p.font.bold = True
@@ -294,9 +440,10 @@ def _add_header_footer(
     tf2 = tb2.text_frame
     tf2.word_wrap = True
     p2 = tf2.paragraphs[0]
-    p2.text = title
+    title_str = _truncate(title, 80)
+    p2.text = title_str
     p2.font.name = font_name
-    p2.font.size = Pt(20)
+    p2.font.size = Pt(17 if len(title_str) > 55 else 20)
     p2.font.bold = True
     p2.font.color.rgb = pal["NAVY"]
 
@@ -343,6 +490,7 @@ def _style_table(
         cell.fill.solid()
         cell.fill.fore_color.rgb = pal["NAVY"]
         cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+        cell.text_frame.word_wrap = True
         p = cell.text_frame.paragraphs[0]
         p.text = h
         p.font.name = font_name
@@ -358,6 +506,7 @@ def _style_table(
             cell.fill.solid()
             cell.fill.fore_color.rgb = bg
             cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.text_frame.word_wrap = True
             p = cell.text_frame.paragraphs[0]
             p.text = str(val)
             p.font.name = font_name
@@ -389,36 +538,53 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
     copy = COPY.get(lang, COPY["en"])
     font_name = FONT_BY_LANG.get(lang, "Arial")
 
-    company = data.get("company") or {}
+    company = data.get("company") if isinstance(data.get("company"), dict) else {}
     company_name = str(company.get("name") or company.get("canonical_id") or "Company")
     ticker = str(company.get("ticker") or "")
-    market = str(company.get("market") or data.get("market") or "")
+    market = str(company.get("market") or data.get("market") or "—")
     currency = str(company.get("currency") or ("USD" if market == "US" else "JPY"))
     acct_std = str(company.get("accounting_standard") or "—")
     fy_end = str(company.get("fiscal_year_end") or "—")
 
-    trends = data.get("financial_trends") or {}
-    periods = trends.get("periods") or []
-    series = trends.get("series") or {}
-    kpis = data.get("headline_kpis") or []
-    segments = data.get("segments")
-    own_cust = data.get("ownership_and_customers") or {}
-    top_holders = own_cust.get("top_holders") or []
-    customers = own_cust.get("major_customers") or []
-    peers_block = data.get("peers_and_industry") or {}
-    peer_rows = peers_block.get("peer_rows") or []
-    risk_block = (data.get("risk_and_disclosures") or {}).get("risk") or {}
-    omissions = data.get("omissions") or []
+    trends = data.get("financial_trends") if isinstance(data.get("financial_trends"), dict) else {}
+    periods = [str(p) for p in (trends.get("periods") or []) if p is not None]
+    series = trends.get("series") if isinstance(trends.get("series"), dict) else {}
+    kpis = [k for k in (data.get("headline_kpis") or []) if isinstance(k, dict)]
+    segments = data.get("segments") if isinstance(data.get("segments"), dict) else None
+    own_cust = data.get("ownership_and_customers") if isinstance(data.get("ownership_and_customers"), dict) else {}
+    top_holders = [h for h in (own_cust.get("top_holders") or []) if isinstance(h, dict)]
+    customers = [c for c in (own_cust.get("major_customers") or []) if isinstance(c, dict)]
+    peers_block = data.get("peers_and_industry") if isinstance(data.get("peers_and_industry"), dict) else {}
+    peer_rows = [p for p in (peers_block.get("peer_rows") or []) if isinstance(p, dict)]
+    risk_disc = data.get("risk_and_disclosures") if isinstance(data.get("risk_and_disclosures"), dict) else {}
+    risk_block = risk_disc.get("risk") if isinstance(risk_disc.get("risk"), dict) else {}
+    omissions = [o for o in (data.get("omissions") or []) if isinstance(o, dict)]
 
-    # Determine which slides will be emitted
+    # Compute common currency scale across all monetary series so missing net_sales still scales cleanly
+    scale_probe: list[Any] = []
+    for k in ("net_sales", "operating_income", "net_income", "operating_cf", "fcf"):
+        scale_probe.extend(series.get(k) or [])
+    for item in kpis:
+        if not _is_ratio_kpi(item):
+            scale_probe.append(item.get("value"))
+    divisor, unit_lbl = _scale_for_currency(currency, scale_probe)
+
+    seg_headers, seg_rows = _build_segment_table(
+        segments, fy_end=fy_end, divisor=divisor, unit_lbl=unit_lbl, lang=lang
+    )
+    h_rows = _build_holder_rows(top_holders)
+    c_rows = _build_customer_rows(customers, lang=lang)
+    flags_list = [str(f) for f in (risk_block.get("observed_flags") or []) if f is not None]
+
+    # Determine which slides will be emitted (never emit empty body slides)
     slides_to_build = ["cover", "exec"]
     if periods:
         slides_to_build.append("trends")
-    if segments:
+    if seg_rows:
         slides_to_build.append("segments")
-    if top_holders or customers:
+    if h_rows or c_rows:
         slides_to_build.append("own_cust")
-    if peer_rows or risk_block.get("observed_flags"):
+    if peer_rows or flags_list:
         slides_to_build.append("peers_risk")
     slides_to_build.append("sources")
     total_pages = len(slides_to_build)
@@ -448,7 +614,7 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             accent.fill.fore_color.rgb = C_TEAL
             accent.line.fill.background()
 
-            tb = slide.shapes.add_textbox(Inches(1.15), Inches(2.0), Inches(11.0), Inches(1.5))
+            tb = slide.shapes.add_textbox(Inches(1.15), Inches(1.95), Inches(11.0), Inches(1.75))
             tf = tb.text_frame
             tf.word_wrap = True
             p0 = tf.paragraphs[0]
@@ -459,17 +625,19 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             p0.font.color.rgb = C_LIGHT_BLUE
 
             p1 = tf.add_paragraph()
-            p1.text = f"{company_name} ({ticker})" if ticker else company_name
+            cover_title = _truncate(f"{company_name} ({ticker})" if ticker else company_name, 120)
+            p1.text = cover_title
             p1.font.name = font_name
-            p1.font.size = Pt(32)
+            p1.font.size = Pt(20 if len(cover_title) > 90 else (24 if len(cover_title) > 55 else 32))
             p1.font.bold = True
             p1.font.color.rgb = C_WHITE
 
-            meta = slide.shapes.add_textbox(Inches(1.15), Inches(3.85), Inches(11.0), Inches(1.0))
+            meta = slide.shapes.add_textbox(Inches(1.15), Inches(3.95), Inches(11.0), Inches(0.9))
+            meta.text_frame.word_wrap = True
             mp = meta.text_frame.paragraphs[0]
             mp.text = (
-                f"Market: {market}  |  Accounting Standard: {acct_std}  |  "
-                f"Latest FY End: {fy_end}  |  Currency: {currency}"
+                f"{copy['meta_market']}: {market}  |  {copy['meta_standard']}: {acct_std}  |  "
+                f"{copy['meta_fy_end']}: {fy_end}  |  {copy['meta_currency']}: {currency}"
             )
             mp.font.name = font_name
             mp.font.size = Pt(12)
@@ -494,9 +662,16 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
         )
 
         if kind == "exec":
-            rev_vals = series.get("net_sales") or []
-            divisor, unit_lbl = _scale_for_currency(currency, rev_vals)
             cards = kpis[:6]
+            if not cards:
+                ntb = slide.shapes.add_textbox(Inches(0.55), Inches(2.2), Inches(12.23), Inches(1.0))
+                ntf = ntb.text_frame
+                ntf.word_wrap = True
+                np = ntf.paragraphs[0]
+                np.text = copy["no_kpis"]
+                np.font.name = font_name
+                np.font.size = Pt(13)
+                np.font.color.rgb = C_MUTED
             for idx, item in enumerate(cards):
                 col = idx % 3
                 row = idx // 3
@@ -512,29 +687,30 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
 
                 is_ratio = _is_ratio_kpi(item)
                 val_str = _fmt_num(item.get("value"), 1.0 if is_ratio else divisor, is_ratio=is_ratio)
-                unit_suffix = "" if is_ratio else f" {unit_lbl}"
+                unit_suffix = "" if (is_ratio or val_str == "—") else f" {unit_lbl}"
                 yoy = item.get("yoy_change")
-                yoy_str = f"YoY: {yoy * 100:+.1f}%" if _is_finite_number(yoy) else "YoY: —"
+                yoy_str = f"{copy['yoy']}: {yoy * 100:+.1f}%" if _is_finite_number(yoy) else f"{copy['yoy']}: —"
 
                 ctb = slide.shapes.add_textbox(x + Inches(0.22), y + Inches(0.2), Inches(3.5), Inches(1.85))
                 ctf = ctb.text_frame
                 ctf.word_wrap = True
                 p_lbl = ctf.paragraphs[0]
-                p_lbl.text = str(item.get("label") or item.get("metric_key") or "")
+                p_lbl.text = _truncate(item.get("label") or item.get("metric_key") or "", 42)
                 p_lbl.font.name = font_name
                 p_lbl.font.size = Pt(11)
                 p_lbl.font.bold = True
                 p_lbl.font.color.rgb = C_MUTED
 
                 p_val = ctf.add_paragraph()
-                p_val.text = f"{val_str}{unit_suffix}"
+                full_val_str = f"{val_str}{unit_suffix}"
+                p_val.text = full_val_str
                 p_val.font.name = font_name
-                p_val.font.size = Pt(24)
+                p_val.font.size = Pt(19 if len(full_val_str) > 14 else 24)
                 p_val.font.bold = True
                 p_val.font.color.rgb = C_NAVY
 
                 p_sub = ctf.add_paragraph()
-                p_sub.text = f"{yoy_str}   |   FY {item.get('period_end') or '—'}"
+                p_sub.text = f"{yoy_str}   |   {copy['fy_prefix']} {item.get('period_end') or '—'}"
                 p_sub.font.name = font_name
                 p_sub.font.size = Pt(9.5)
                 p_sub.font.color.rgb = C_BLUE
@@ -542,18 +718,17 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
         elif kind == "trends":
             rev_vals = series.get("net_sales") or []
             ebit_vals = series.get("operating_income") or []
-            divisor, unit_lbl = _scale_for_currency(currency, rev_vals)
             period_count = len(periods)
 
             # Left panel: native clustered column chart (Revenue & Operating Income)
             chart_data = CategoryChartData()
             chart_data.categories = periods
             chart_data.add_series(
-                f"Revenue ({unit_lbl})",
+                f"{copy['rev']} ({unit_lbl})",
                 _chart_series_values(rev_vals, period_count, divisor=divisor),
             )
             chart_data.add_series(
-                f"Operating Income ({unit_lbl})",
+                f"{copy['ebit']} ({unit_lbl})",
                 _chart_series_values(ebit_vals, period_count, divisor=divisor),
             )
             chart = slide.shapes.add_chart(
@@ -579,11 +754,11 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             m_data = CategoryChartData()
             m_data.categories = periods
             m_data.add_series(
-                "Operating Margin (%)",
+                copy["op_margin_pct"],
                 _chart_series_values(om_vals, period_count, scale=100.0),
             )
             m_data.add_series(
-                "ROE (%)",
+                copy["roe_pct"],
                 _chart_series_values(roe_vals, period_count, scale=100.0),
             )
             m_chart = slide.shapes.add_chart(
@@ -600,14 +775,14 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
 
             # Bottom wide table
             rows_spec = [
-                ("Revenue", "net_sales", False),
-                ("Operating Income", "operating_income", False),
-                ("Net Income", "net_income", False),
-                ("Operating CF", "operating_cf", False),
-                ("Free Cash Flow", "fcf", False),
-                ("ROE", "roe", True),
+                (copy["rev"], "net_sales", False),
+                (copy["ebit"], "operating_income", False),
+                (copy["net_income"], "net_income", False),
+                (copy["ocf"], "operating_cf", False),
+                (copy["fcf"], "fcf", False),
+                (copy["roe"], "roe", True),
             ]
-            headers = [f"Metric ({unit_lbl} / %)"] + periods
+            headers = [f"{copy['metric']} ({unit_lbl} / %)"] + periods
             table_rows: list[list[str]] = []
             for label, key, is_ratio in rows_spec:
                 raw_vals = list(series.get(key) or [])
@@ -633,71 +808,76 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             )
 
         elif kind == "segments":
-            divisor, unit_lbl = _scale_for_currency(currency, series.get("net_sales") or [])
-            headers, seg_rows = _build_segment_table(
-                segments, fy_end=fy_end, divisor=divisor, unit_lbl=unit_lbl
-            )
             if seg_rows:
                 tbl = slide.shapes.add_table(
                     len(seg_rows) + 1,
-                    len(headers),
+                    len(seg_headers),
                     Inches(0.55),
                     Inches(1.35),
                     Inches(12.23),
                     Inches(min(5.2, 0.45 * (len(seg_rows) + 1))),
                 ).table
-                _style_table(tbl, headers, seg_rows, font_name=font_name, right_cols={2, 3})
+                _style_table(tbl, seg_headers, seg_rows, font_name=font_name, right_cols={2, 3})
 
         elif kind == "own_cust":
-            if top_holders:
-                h_rows = _build_holder_rows(top_holders)
+            if h_rows:
                 tbl = slide.shapes.add_table(
-                    len(h_rows) + 1, 2, Inches(0.55), Inches(1.35), Inches(5.9), Inches(4.6)
+                    len(h_rows) + 1, 2, Inches(0.55), Inches(1.35), Inches(5.9), Inches(min(4.8, 0.45 * (len(h_rows) + 1)))
                 ).table
-                _style_table(tbl, ["Top Shareholders", "Share %"], h_rows, font_name=font_name, right_cols={1})
-            if customers:
-                c_rows = _build_customer_rows(customers)
+                _style_table(tbl, [copy["top_holders"], copy["share_pct"]], h_rows, font_name=font_name, right_cols={1})
+            if c_rows:
                 tbl = slide.shapes.add_table(
-                    len(c_rows) + 1, 2, Inches(6.85), Inches(1.35), Inches(5.9), Inches(4.6)
+                    len(c_rows) + 1, 2, Inches(6.85), Inches(1.35), Inches(5.9), Inches(min(4.8, 0.45 * (len(c_rows) + 1)))
                 ).table
                 _style_table(
-                    tbl, ["Major Customers (>=10%)", "Revenue %"], c_rows, font_name=font_name, right_cols={1}
+                    tbl, [copy["major_customers"], copy["rev_pct"]], c_rows, font_name=font_name, right_cols={1}
                 )
 
         elif kind == "peers_risk":
             if peer_rows:
                 p_rows = []
                 for pr in peer_rows[:6]:
-                    cur = str(pr.get("currency") or "")
+                    cur = str(pr.get("currency") or currency or "")
                     div = 1e9 if cur == "JPY" else 1e6
-                    unit = "JPY bn" if cur == "JPY" else f"{cur} mn"
-                    note = pr.get("exclusion_reason") or ("OK" if pr.get("ebitda_positive") else "—")
+                    unit = ("JPY bn" if cur == "JPY" else f"{cur} mn").strip()
+                    rev_s = _fmt_num(pr.get("net_sales"), div)
+                    ebitda_raw = pr.get("ebitda")
+                    ebitda_s = _fmt_num(ebitda_raw, div)
+                    rev_disp = f"{rev_s} {unit}".strip() if rev_s != "—" else "—"
+                    ebitda_disp = f"{ebitda_s} {unit}".strip() if ebitda_s != "—" else "—"
+                    if pr.get("exclusion_reason"):
+                        note = str(pr.get("exclusion_reason"))
+                    elif (_is_finite_number(ebitda_raw) and float(ebitda_raw) <= 0) or pr.get("ebitda_positive") is False:
+                        note = copy["non_pos_ebitda"]
+                    elif pr.get("ebitda_positive"):
+                        note = "OK"
+                    else:
+                        note = "—"
                     p_rows.append(
                         [
-                            str(pr.get("name") or pr.get("canonical_id")),
+                            _truncate(pr.get("name") or pr.get("canonical_id") or "—", 32),
                             str(pr.get("accounting_standard") or "—"),
-                            f"{_fmt_num(pr.get('net_sales'), div)} {unit}",
-                            f"{_fmt_num(pr.get('ebitda'), div)} {unit}",
-                            str(note),
+                            rev_disp,
+                            ebitda_disp,
+                            _truncate(note, 36),
                         ]
                     )
                 tbl = slide.shapes.add_table(
-                    len(p_rows) + 1, 5, Inches(0.55), Inches(1.35), Inches(12.23), Inches(3.2)
+                    len(p_rows) + 1, 5, Inches(0.55), Inches(1.35), Inches(12.23), Inches(min(3.3, 0.46 * (len(p_rows) + 1)))
                 ).table
                 _style_table(
                     tbl,
-                    ["Peer", "Standard", "Revenue", "EBITDA", "Comps Note"],
+                    [copy["peer_col"], copy["standard_col"], copy["rev"], copy["ebitda_col"], copy["comps_note_col"]],
                     p_rows,
                     font_name=font_name,
                     right_cols={2, 3},
                 )
-            flags_list = risk_block.get("observed_flags") or []
             if flags_list:
                 rtb = slide.shapes.add_textbox(Inches(0.55), Inches(4.85), Inches(12.23), Inches(1.8))
                 rtf = rtb.text_frame
                 rtf.word_wrap = True
                 rp = rtf.paragraphs[0]
-                rp.text = f"Observed Risk Flags: {', '.join(str(f) for f in flags_list)}"
+                rp.text = _truncate(f"{copy['risk_flags_prefix']}: {', '.join(flags_list)}", 220)
                 rp.font.name = font_name
                 rp.font.size = Pt(11)
                 rp.font.bold = True
@@ -707,31 +887,40 @@ def render_deck(payload: dict[str, Any], output_path: pathlib.Path, lang: str = 
             s_rows = _build_source_rows(sources)
             if s_rows:
                 tbl = slide.shapes.add_table(
-                    len(s_rows) + 1, 3, Inches(0.55), Inches(1.3), Inches(12.23), Inches(3.4)
+                    len(s_rows) + 1, 3, Inches(0.55), Inches(1.3), Inches(12.23), Inches(min(3.4, 0.45 * (len(s_rows) + 1)))
                 ).table
-                _style_table(tbl, ["Filing Type", "Date / Period", "Stable Evidence URL"], s_rows, font_name=font_name)
+                _style_table(
+                    tbl, [copy["filing_type"], copy["date_period"], copy["evidence_url"]], s_rows, font_name=font_name
+                )
 
             om_tb = slide.shapes.add_textbox(Inches(0.55), Inches(4.95), Inches(12.23), Inches(1.9))
             om_tf = om_tb.text_frame
             om_tf.word_wrap = True
             p_om = om_tf.paragraphs[0]
-            p_om.text = "Omissions & Quality Disclosures (Value Basis: latest_corrected)"
+            p_om.text = copy["omissions_hdr"]
             p_om.font.name = font_name
             p_om.font.size = Pt(10.5)
             p_om.font.bold = True
             p_om.font.color.rgb = C_NAVY
-            for o in omissions[:6]:
+            bullet_budget = 6
+            for o in omissions[:4]:
+                if bullet_budget <= 0:
+                    break
                 op = om_tf.add_paragraph()
-                op.text = f"• {o.get('section')}: {o.get('reason')}"
+                op.text = _truncate(f"• {o.get('section')}: {o.get('reason')}", 130)
                 op.font.name = font_name
                 op.font.size = Pt(9)
                 op.font.color.rgb = C_MUTED
-            for qf in quality_flags[:4]:
+                bullet_budget -= 1
+            for qf in quality_flags:
+                if bullet_budget <= 0 or not isinstance(qf, dict):
+                    break
                 qp = om_tf.add_paragraph()
-                qp.text = f"• [quality_flag:{qf.get('code')}] {qf.get('message')}"
+                qp.text = _truncate(f"• [quality_flag:{qf.get('code')}] {qf.get('message')}", 130)
                 qp.font.name = font_name
                 qp.font.size = Pt(9)
                 qp.font.color.rgb = C_AMBER
+                bullet_budget -= 1
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(output_path))
