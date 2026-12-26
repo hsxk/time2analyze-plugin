@@ -30,7 +30,7 @@ Apply these guardrails on every run:
    - Call `get_company_financials` for the latest full balance sheet, income statement, and cash flow statement.
 3. **Check restatements, risk signals, and footnotes**
    - Call `get_company_risk_signals` and `get_restatement_diff` (if amendments exist) to catch restated periods or accounting policy changes.
-   - Call `get_disclosure` and `get_source_evidence` to inspect footnotes for:
+   - Call `get_disclosure` to inspect footnotes for:
      - Extraordinary gains/losses (特別利益・特別損失) and non-operating items (営業外損益)
      - Retirement benefit liabilities (退職給付に係る負債) and unrecognized actuarial items
      - Lease liabilities (リース債務) and off-balance-sheet operating leases (check ASBJ Statement No. 34 adoption)
@@ -55,5 +55,5 @@ Produce a structured memo with four tables (all figures in a single declared cur
 - **Separate filed figures from proposed adjustments**: Never overwrite disclosed amounts with adjusted figures; show Filed, Proposed Adjustment, and Adjusted in distinct columns.
 - **Zero double-counting across NWC and Net Debt**: Explicitly confirm that any payable reclassified to Debt-Like is removed from operating NWC, and that cash netted against debt is not also added as a non-operating asset.
 - **Tax-effect discipline**: Where a debt-like item (such as unfunded retirement obligations or unpaid bonuses/provisions) is tax-deductible upon settlement, show both the pre-tax gross amount and the illustrative after-tax amount (`Gross × (1 − effective tax rate)`).
-- **Evidence traceability**: Every material figure and proposed adjustment must cite the filing name, period end date, and source link from `get_source_evidence`.
+- **Evidence traceability**: Every material figure and proposed adjustment must cite the filing name, period end date, and `stable_url` source link from `get_disclosure`.
 - **Surface gaps honestly**: Where public EDINET disclosures do not provide intra-month cash, aging schedules, or SPA-specific definitions, mark them as `Requires VDR / management Q&A` rather than inventing estimates.

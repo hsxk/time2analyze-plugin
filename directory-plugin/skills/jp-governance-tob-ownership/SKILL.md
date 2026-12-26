@@ -31,7 +31,7 @@ Apply these guardrails on every run:
    - Call `get_capital_actions` for buybacks, tender offers, share issuances, or cancellations.
 3. **Pull recent governance/M&A events & filing excerpts**
    - Call `list_disclosure_events` (bounded date range or event types) and `get_event_detail` for tender offer registrations, opinion statements, extraordinary reports (臨時報告書), or shareholder meeting voting results.
-   - Call `get_disclosure` and `get_source_evidence` to inspect:
+   - Call `get_disclosure` to inspect:
      - Annual report Part 4 **"Status of Shareholdings" (株式の保有状況)**: specified investment shares (特定投資株式), deemed holdings (みなし保有株式), pure investment criteria, and any reclassifications from policy to pure investment.
      - Large shareholding report **stated holding purpose (保有目的)**, joint-holder breakdown (共同保有者), and funding/acquisition details.
      - Related-party transactions and parent-subsidiary governance disclosures if a controlling shareholder exists.
@@ -49,7 +49,7 @@ Apply these guardrails on every run:
    - Carrying amount of policy holdings + deemed holdings vs Net Assets (as an **exposure indicator**, not a mechanical ROE discount).
    - Unwinding progress (increases vs decreases in the fiscal year) and whether any names were reclassified from policy to pure investment (reclassification ≠ sale).
    - Reciprocal holdings (持ち合い) and one-off disposal gains affecting non-operating/extraordinary income.
-4. **Source Evidence Table**: Every key figure and quote linked via `get_source_evidence`.
+4. **Source Evidence Table**: Every key figure and quote linked via `get_disclosure` `stable_url`.
 
 ## Verification Checklist (Mandatory)
 

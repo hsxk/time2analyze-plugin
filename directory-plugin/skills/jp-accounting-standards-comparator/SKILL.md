@@ -30,7 +30,7 @@ Apply these guardrails on every run:
    - Inspect `quality_flags`—never treat `null` cells flagged as non-comparable as `0`.
    - Call `search_metric_catalog` if metric definitions need confirmation.
 3. **Inspect framework-sensitive footnotes**
-   - Call `get_disclosure` and `get_source_evidence` (and `get_xbrl_statement_blocks` / `explain_xbrl_concept` if institutional XBRL scope is enabled) to verify:
+   - Call `get_disclosure` (and `get_xbrl_statement_blocks` / `explain_xbrl_concept` if institutional XBRL scope is enabled) to verify:
      - **Goodwill**: carrying balance, annual amortization (J-GAAP) vs impairment losses (IFRS/J-GAAP).
      - **Leases**: whether a J-GAAP filer has adopted **ASBJ Statement No. 34** (issued 2024-09-13; mandatory for fiscal years beginning on or after 2027-04-01, early adoption permitted for fiscal years beginning on or after 2025-04-01) (or still keeps qualifying operating leases off-balance-sheet under legacy J-GAAP).
      - **Operating profit definition**: for IFRS filers, whether **IFRS 18** is adopted (mandatory for periods beginning on or after Jan 1, 2027; early adoption permitted) vs IAS 1 management-defined subtotals; for J-GAAP filers, separate Operating Profit, Ordinary Profit (経常利益), and Extraordinary Items (特別損益).
@@ -53,4 +53,4 @@ Apply these guardrails on every run:
 - **No binary caricatures**: Do not reduce J-GAAP vs IFRS to "rules vs principles" or assume "all J-GAAP R&D is expensed" or "operating cash flow is framework-neutral."
 - **Check adoption dates**: Always verify ASBJ Statement No. 34 (for J-GAAP leases) and IFRS 18 (for IFRS operating profit) against the filing's actual period end date.
 - **No fabricated adjustments**: If a footnote does not disclose goodwill amortization or operating lease commitments, leave the adjustment as `Not disclosed` and keep the remaining framework gap visible.
-- **Cite every number**: Attach filing type, period end date, and `get_source_evidence` source links.
+- **Cite every number**: Attach filing type, period end date, and `get_disclosure` `stable_url` source links.
