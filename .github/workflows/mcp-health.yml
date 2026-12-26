@@ -19,11 +19,15 @@ jobs:
           echo "$HEALTH"
           echo "$HEALTH" | grep -q '"status":"ok"'
 
-          echo "=== 2. RFC 9728 OAuth Protected Resource Metadata ==="
-          PRM=$(curl -fsS --max-time 15 https://mcp.time2analyze.com/.well-known/oauth-protected-resource/mcp)
-          echo "$PRM"
-          echo "$PRM" | grep -q '"resource":"https://mcp.time2analyze.com/mcp"'
-          echo "$PRM" | grep -q 'time2analyze.com'
+          echo "=== 2. RFC 9728 OAuth Protected Resource Metadata (path + root fallback) ==="
+          for prm_url in \
+            https://mcp.time2analyze.com/.well-known/oauth-protected-resource/mcp \
+            https://mcp.time2analyze.com/.well-known/oauth-protected-resource; do
+            PRM=$(curl -fsS --max-time 15 "$prm_url")
+            echo "$prm_url -> $PRM"
+            echo "$PRM" | grep -q '"resource":"https://mcp.time2analyze.com/mcp"'
+            echo "$PRM" | grep -q 'time2analyze.com'
+          done
 
           echo "=== 3. OAuth Authorization Server Metadata ==="
           ASM=$(curl -fsS --max-time 15 https://time2analyze.com/.well-known/oauth-authorization-server)
@@ -46,4 +50,16 @@ jobs:
             test "$code" -eq 200
           done
 
-          echo "OK: all live MCP & OAuth endpoints healthy"
+          echo "=== 6. AI & A2A Discovery Endpoints ==="
+          LLMS=$(curl -fsS --max-time 15 https://mcp.time2analyze.com/llms.txt)
+          echo "$LLMS" | grep -q 'https://mcp.time2analyze.com/mcp'
+          ROBOTS=$(curl -fsS --max-time 15 https://mcp.time2analyze.com/robots.txt)
+          echo "$ROBOTS" | grep -q 'Allow: /llms.txt'
+          for card_url in \
+            https://mcp.time2analyze.com/.well-known/agent.json \
+            https://mcp.time2analyze.com/.well-known/agent-card.json; do
+            CARD=$(curl -fsS --max-time 15 "$card_url")
+            echo "$CARD" | grep -q '"time2analyze"'
+          done
+
+          echo "OK: all live MCP, OAuth, and discovery endpoints healthy"
