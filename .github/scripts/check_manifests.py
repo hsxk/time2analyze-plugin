@@ -92,6 +92,21 @@ for d in skill_dirs:
         errors.append(f"{d.name}: description longer than 1024 characters")
     if re.search(r";\s*pass\s+`", text):
         errors.append(f"{d.name}: contains '; pass `...' which triggers Anthropic pass-CLI false positive; use 'supply' or 'provide'")
+    DEPRECATED_ALIASES = {
+        "get_financial_series": "get_company_financials",
+        "get_source_evidence": "get_disclosure",
+        "search_entities": "resolve_entities",
+        "get_us_business_segments": "get_company_segments",
+    }
+    for lineno, line in enumerate(text.splitlines(), 1):
+        low = line.lower()
+        for alias, replacement in DEPRECATED_ALIASES.items():
+            if f"`{alias}`" in line and not any(
+                marker in low for marker in ("never call", "supersedes", "deprecated", "instead of", "do not call")
+            ):
+                errors.append(
+                    f"{d.name}:{lineno}: calls deprecated alias `{alias}`; use `{replacement}` instead"
+                )
     for ref in re.findall(r"`(references/[^`]+)`", text):
         if not (d / ref).exists():
             errors.append(f"{d.name}: referenced file {ref} not found")

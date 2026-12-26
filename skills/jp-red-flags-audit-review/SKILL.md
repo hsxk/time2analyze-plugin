@@ -30,7 +30,7 @@ Apply these guardrails on every run:
 3. **Pull multi-period financials to check quantitative red flags**
    - Call `get_company_financials` (EDINET code as `entity`; metric keys from `search_metric_catalog`) (3–5 years) to check earnings-vs-operating-cash-flow divergence, receivables/inventory growing faster than revenue, recurring operating losses, net-asset erosion, and DTA-to-net-assets concentration.
 4. **Inspect statutory audit & risk disclosures**
-   - Call `get_disclosure` and `get_source_evidence` to verify:
+   - Call `get_disclosure` (which returns filing metadata, amendment chains, risk flags, and `stable_url` citations) to verify:
      - **Auditor's report** (consolidated and standalone scopes separately): Opinion, Basis for Opinion, Going Concern material uncertainty section, KAMs (description, reason, auditor response), Emphasis/Other Matter paragraphs.
      - **Going-concern notes & covenant disclosures** (and debt maturity/refinancing plans).
      - **J-SOX Internal Control Report (内部統制報告書)**: whether any material weaknesses (開示すべき重要な不備) were reported.
@@ -41,7 +41,7 @@ Apply these guardrails on every run:
 ## Required Deliverables
 
 1. **Audit & Filing Integrity Summary**: Consolidated vs standalone audit opinions, KAM lineup (and year-over-year changes), GC note status, J-SOX status, and any restatement/amendment summary (`get_restatement_diff`).
-2. **Red-Flag Matrix**: Categorized findings (High / Medium / Watch) across Earnings Quality & Cash Conversion, Audit/KAM/GC, Restatements & Accounting Changes, Internal Controls & Governance—each tied to a specific period and `get_source_evidence` citation.
+2. **Red-Flag Matrix**: Categorized findings (High / Medium / Watch) across Earnings Quality & Cash Conversion, Audit/KAM/GC, Restatements & Accounting Changes, Internal Controls & Governance—each tied to a specific period and `get_disclosure` `stable_url` citation.
 3. **Follow-Up Investigation List**: Specific footnotes, covenants, or management explanations requiring closer monitoring.
 
 ## Verification Checklist (Mandatory)

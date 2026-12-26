@@ -31,7 +31,7 @@ Apply these guardrails on every run:
    - Call `get_industry_context` to benchmark margins, growth, leverage, and capital efficiency against sector peers.
 3. **Inspect qualitative disclosures & recent catalysts**
    - Call `list_disclosure_events` (bounded window) and `get_company_risk_signals`.
-   - Call `get_disclosure` and `get_source_evidence` to review:
+   - Call `get_disclosure` to review:
      - **Segment reporting** (revenue, profit, and asset breakdown by segment): use `search_business_segments` with the EDINET code, then `get_business_segment` for history; respect `comparability_status` / `structure_changed` flags across definition changes
      - **MD&A and management guidance** (initial guidance vs actuals / revisions)
      - **Capital allocation & shareholder returns** (dividends, DOE/payout ratio policy, buybacks, TSE PBR/cost-of-capital response)
@@ -45,7 +45,7 @@ Apply these guardrails on every run:
 2. **5-Year Financial & Cash-Flow Table**: Revenue growth, Gross/Operating margins, SG&A ratio, CFO, CapEx, FCF, and Cash Conversion (`CFO / Operating Profit` or `FCF / Net Income`).
 3. **ROIC & Capital Allocation Assessment**: ROIC vs ROE decomposition (operating efficiency vs leverage), reinvestment rate, dividends/buybacks, and balance-sheet cash/cross-shareholding drag.
 4. **Guidance, Credit & Dilution Check**: Management guidance credibility, net leverage & interest coverage, and potential EPS dilution overhang.
-5. **Evidence & Caveats**: All `quality_flags`, `as_of` dates, and `get_source_evidence` citations.
+5. **Evidence & Caveats**: All `quality_flags`, `as_of` dates, and `get_disclosure` `stable_url` citations.
 
 ## Verification Checklist (Mandatory)
 
@@ -53,4 +53,4 @@ Apply these guardrails on every run:
 - **Reconcile profits to cash**: Explicitly flag multi-year gaps between operating profit and operating cash flow (working-capital buildup, inventory/receivables bloat, or non-cash gains).
 - **Separate recurring operations from one-offs**: Strip extraordinary gains/losses (e.g., policy-shareholding disposals) when judging sustainable ROE/ROIC.
 - **Guidance data scope**: Management forecasts (業績予想) and revisions are mainly TDnet disclosures. If no forecast history is returned, label Pillar 4 `Outside EDINET scope — check TDnet` instead of estimating a guidance track record.
-- **No raw internal IDs**: Present human-readable labels, units, and period end dates; cite filing sources via `get_source_evidence`.
+- **No raw internal IDs**: Present human-readable labels, units, and period end dates; cite filing sources via `get_disclosure` `stable_url`.
