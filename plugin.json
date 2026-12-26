@@ -1,7 +1,7 @@
 {
   "name": "time2analyze",
   "displayName": "Time2Analyze",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Japanese EDINET & US SEC filings for AI agents — generate editable PPTX company decks, live-formula DCF/Comps Excel models, and source-cited Japan M&A, accounting, and governance analysis.",
   "logo": "assets/logo.svg",
   "author": {

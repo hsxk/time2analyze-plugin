@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.2 — 2026-12-26
+
+### Changed
+- Replaced redundant deprecated `get_source_evidence` calls with canonical `get_disclosure` (`stable_url`) across 5 specialist skills and added a CI guard against deprecated tool aliases.
+- Aligned `financial-model-excel-builder`, `render_valuation_xlsx.py`, and `README.md` with user-supplied equity share prices (public MCP does not serve vendor share prices).
+- Hardened `render_valuation_xlsx.py` (147 live formulas wrapped with `IFERROR`, `WACC <= g` and negative-EBITDA guards, 0% debt-weight WACC, per-share bridge, zero-error check) and `render_deck.py` (no blank slides on empty segments, negative EBITDA / null FX / overflow guards, consistent `en`/`ja`/`zh` localization).
+- Expanded `.github/workflows/mcp-health.yml` and `.github/scripts/test_renderers.py` edge-case coverage.
+
 ## 0.4.1 — 2026-12-24
 
 ### Added
