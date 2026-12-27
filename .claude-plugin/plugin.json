@@ -1,8 +1,8 @@
 {
   "name": "time2analyze",
   "displayName": "Time2Analyze",
-  "version": "0.4.3",
-  "description": "Japan EDINET & US SEC filings: editable PPTX decks, DCF/Comps Excel models & Japan M&A skills | 日本EDINET・米国SEC法定開示から企業分析、PPTX資料、DCF/マルチプルExcelモデルを作成 | 接入日本EDINET与美国SEC财报，生成可编辑PPTX报告、DCF/可比估值Excel与日本M&A分析",
+  "version": "0.4.4",
+  "description": "Japanese EDINET & US SEC filings for AI agents — generate editable PPTX company decks, live-formula DCF/Comps Excel models, and source-cited Japan M&A, accounting, and governance analysis.",
   "author": {
     "name": "Time2Analyze",
     "url": "https://time2analyze.com"

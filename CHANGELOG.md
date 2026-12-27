@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.4 — 2026-12-27
+
+### Changed
+- Kept manifest `description` fields concise English across `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `directory-plugin/.claude-plugin/plugin.json` for clean directory card rendering, while retaining trilingual (EN/JA/ZH) overviews in `README.md` and `directory-plugin/README.md`.
+
 ## 0.4.3 — 2026-12-27
 
 ### Changed
