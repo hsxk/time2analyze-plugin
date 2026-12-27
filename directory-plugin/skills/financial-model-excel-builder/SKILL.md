@@ -1,6 +1,6 @@
 ---
 name: financial-model-excel-builder
-description: "Build live-formula DCF, WACC, EV-to-Equity bridge, 2D sensitivity, and comparable companies Excel workbooks (.xlsx) for Japanese EDINET and US SEC companies using `get_valuation_model_pack` from the time2analyze-edinet MCP server. Use when the user asks to create an Excel financial model, DCF workbook, valuation workpaper, or comps spreadsheet. Triggers (JA/ZH/EN): 財務モデルExcel, DCFエクセル, バリュエーションシート, 生成财务模型Excel, DCF估值表, Excel建模, 估值底稿, financial model excel, dcf workbook, comps xlsx."
+description: "Build live-formula DCF, WACC, EV-to-Equity bridge, 2D sensitivity, and comparable companies Excel workbooks (.xlsx) for Japanese EDINET and US SEC companies using `get_valuation_model_pack` from the time2analyze MCP server. Use when the user asks to create an Excel financial model, DCF workbook, valuation workpaper, or comps spreadsheet. Triggers (JA/ZH/EN): 財務モデルExcel, DCFエクセル, バリュエーションシート, 生成财务模型Excel, DCF估值表, Excel建模, 估值底稿, financial model excel, dcf workbook, comps xlsx."
 ---
 
 # Live-Formula Financial Model Excel Builder (JP EDINET & US SEC)

@@ -146,7 +146,7 @@ else:
     if declared != len(skill_dirs):
         errors.append(f"README says {declared} skills but skills/ has {len(skill_dirs)}")
 
-server_mock = root / "evals/mocks/time2analyze-edinet/_server.md"
+server_mock = root / "evals/mocks/time2analyze/_server.md"
 if server_mock.exists():
     sm_text = server_mock.read_text(encoding="utf-8")
     tm = re.search(r"^tools:\s*\[([^\]]+)\]", sm_text, re.M)

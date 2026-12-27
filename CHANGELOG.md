@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.5 — 2026-12-27
+
+### Changed
+- Renamed the MCP server key from `time2analyze-edinet` to `time2analyze` across `.mcp.json`, `mcp_config.json`, `directory-plugin/.mcp.json`, all 9 skills, `evals/mocks/time2analyze/`, and READMEs to reflect unified JP EDINET + US SEC coverage.
+
 ## 0.4.4 — 2026-12-27
 
 ### Changed

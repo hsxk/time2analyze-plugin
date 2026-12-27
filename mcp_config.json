@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "time2analyze-edinet": {
+    "time2analyze": {
       "type": "http",
       "url": "https://mcp.time2analyze.com/mcp"
     }

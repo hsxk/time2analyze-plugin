@@ -1,6 +1,6 @@
 ---
 name: company-deck-builder
-description: "Build editable, investment-banking-grade company overview presentations (.pptx) for Japanese EDINET and US SEC listed companies using `get_company_deck_data` from the time2analyze-edinet MCP server. Use when the user asks to create a company profile deck, IC briefing slides, client pitch deck, or executive overview PPTX from statutory disclosures. Triggers (JA/ZH/EN): 会社概要スライド, 企業概要PPT, プレゼン資料作成, 生成公司PPT, 制作公司介绍PPT, 投行PPT, 汇报Deck, company deck, profile presentation, build pptx."
+description: "Build editable, investment-banking-grade company overview presentations (.pptx) for Japanese EDINET and US SEC listed companies using `get_company_deck_data` from the time2analyze MCP server. Use when the user asks to create a company profile deck, IC briefing slides, client pitch deck, or executive overview PPTX from statutory disclosures. Triggers (JA/ZH/EN): 会社概要スライド, 企業概要PPT, プレゼン資料作成, 生成公司PPT, 制作公司介绍PPT, 投行PPT, 汇报Deck, company deck, profile presentation, build pptx."
 ---
 
 # Company Overview Presentation Builder (JP EDINET & US SEC)

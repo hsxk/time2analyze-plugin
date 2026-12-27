@@ -1,11 +1,11 @@
 ---
 name: jp-valuation-wacc-comps
-description: "Build evidence-backed Japanese company valuations—peer comparable multiples (EV/EBITDA, P/E, PBR), practical Japan WACC derivation, and DCF sensitivity analysis—using the time2analyze-edinet MCP server. Use when the user asks to value a Japanese listed company, build a peer comps table, estimate WACC from disclosed filings, or run DCF sensitivity scenarios. Not for FDD debt-like or working-capital adjustments (use jp-fdd-qoe-bridge). Triggers (JA/ZH): 企業価値評価, バリュエーション, 類似会社比較, マルチプル, EV/EBITDA, PBR, 割引率, WACC, DCF, 株価算定, 估值, 可比公司, 折现率."
+description: "Build evidence-backed Japanese company valuations—peer comparable multiples (EV/EBITDA, P/E, PBR), practical Japan WACC derivation, and DCF sensitivity analysis—using the time2analyze MCP server. Use when the user asks to value a Japanese listed company, build a peer comps table, estimate WACC from disclosed filings, or run DCF sensitivity scenarios. Not for FDD debt-like or working-capital adjustments (use jp-fdd-qoe-bridge). Triggers (JA/ZH): 企業価値評価, バリュエーション, 類似会社比較, マルチプル, EV/EBITDA, PBR, 割引率, WACC, DCF, 株価算定, 估值, 可比公司, 折现率."
 ---
 
 # Japan Valuation, Practical WACC & Comparable Multiples
 
-Construct transparent, date-aligned valuation workbooks for Japanese listed companies using `time2analyze-edinet` MCP tools and `references/japan-wacc-comps-rules.md`.
+Construct transparent, date-aligned valuation workbooks for Japanese listed companies using `time2analyze` MCP tools and `references/japan-wacc-comps-rules.md`.
 
 ## Core Guardrails (always apply)
 

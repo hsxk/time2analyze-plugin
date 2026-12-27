@@ -1,11 +1,11 @@
 ---
 name: jp-edinet-disclosure-navigator
-description: "Navigate Japanese statutory and exchange disclosure documents (YuHo Annual Securities Reports, Semi-Annual Reports, Tanshin earnings releases, Extraordinary Reports, Large Shareholding Reports, Tender Offer filings) and trace verified XBRL/text evidence using the time2analyze-edinet MCP server. Use when the user asks where to find specific Japanese disclosure facts, how EDINET vs TDnet documents differ, or needs source-verified filing lookups and XBRL traceability. Use first when the question is which document or where a fact is disclosed; hand off to the topic skills for analysis. Triggers (JA/ZH): 有価証券報告書, 有報, 半期報告書, 決算短信, 臨時報告書, 訂正報告書, 開示書類, EDINET検索, 有价证券报告书, 披露文件, 公告查找."
+description: "Navigate Japanese statutory and exchange disclosure documents (YuHo Annual Securities Reports, Semi-Annual Reports, Tanshin earnings releases, Extraordinary Reports, Large Shareholding Reports, Tender Offer filings) and trace verified XBRL/text evidence using the time2analyze MCP server. Use when the user asks where to find specific Japanese disclosure facts, how EDINET vs TDnet documents differ, or needs source-verified filing lookups and XBRL traceability. Use first when the question is which document or where a fact is disclosed; hand off to the topic skills for analysis. Triggers (JA/ZH): 有価証券報告書, 有報, 半期報告書, 決算短信, 臨時報告書, 訂正報告書, 開示書類, EDINET検索, 有价证券报告书, 披露文件, 公告查找."
 ---
 
 # Japan EDINET Disclosure Navigator & Evidence Verification
 
-Locate the right Japanese disclosure document, resolve filing-regime boundaries, and verify facts against primary EDINET sources using `time2analyze-edinet` MCP tools and `references/japan-disclosure-map.md`.
+Locate the right Japanese disclosure document, resolve filing-regime boundaries, and verify facts against primary EDINET sources using `time2analyze` MCP tools and `references/japan-disclosure-map.md`.
 
 ## Core Guardrails (always apply)
 

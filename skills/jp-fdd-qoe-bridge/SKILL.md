@@ -1,11 +1,11 @@
 ---
 name: jp-fdd-qoe-bridge
-description: "Build Japan M&A financial due diligence (FDD) deliverables—Quality of Earnings (QoE), Net Debt / Debt-like items, Normalized Working Capital (NWC), and EV-to-Equity value bridges—from EDINET filings via the time2analyze-edinet MCP server. Use when the user asks for FDD, QoE adjustments, net debt or debt-like classification, working capital peg analysis, or purchase-price bridge analysis on a Japanese listed company. Not for market-multiple valuation or WACC (use jp-valuation-wacc-comps). Triggers (JA/ZH): 財務DD, 財務デューデリジェンス, 正常収益力, QoE, ネットデット, 有利子負債, 正常運転資本, 株式価値ブリッジ, 财务尽调, 尽职调查, 净债务, 营运资本."
+description: "Build Japan M&A financial due diligence (FDD) deliverables—Quality of Earnings (QoE), Net Debt / Debt-like items, Normalized Working Capital (NWC), and EV-to-Equity value bridges—from EDINET filings via the time2analyze MCP server. Use when the user asks for FDD, QoE adjustments, net debt or debt-like classification, working capital peg analysis, or purchase-price bridge analysis on a Japanese listed company. Not for market-multiple valuation or WACC (use jp-valuation-wacc-comps). Triggers (JA/ZH): 財務DD, 財務デューデリジェンス, 正常収益力, QoE, ネットデット, 有利子負債, 正常運転資本, 株式価値ブリッジ, 财务尽调, 尽职调查, 净债务, 营运资本."
 ---
 
 # Japan M&A FDD: QoE, Net Debt & Normalized Working Capital Bridge
 
-Execute an evidence-backed Japanese Financial Due Diligence (FDD) screen using `time2analyze-edinet` MCP tools and the rules in `references/japan-fdd-rules.md`.
+Execute an evidence-backed Japanese Financial Due Diligence (FDD) screen using `time2analyze` MCP tools and the rules in `references/japan-fdd-rules.md`.
 
 ## Core Guardrails (always apply)
 

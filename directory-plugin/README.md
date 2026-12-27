@@ -11,7 +11,7 @@ Sign in with your Time2Analyze account via OAuth 2.1 when connecting the remote 
 
 ## What You Get
 
-### 1. Remote Disclosure MCP (`time2analyze-edinet`)
+### 1. Remote Disclosure MCP (`time2analyze`)
 47 active read-only tools across Japan EDINET and US SEC:
 - **Deliverable packs**: `get_company_deck_data` (PPTX data pack), `get_valuation_model_pack` (DCF / WACC / Bridge / Comps pack)
 - **Fundamentals & segments**: multi-period financials, screening, cross-market peer comparison, unified `get_company_segments`, `>=10%` customers

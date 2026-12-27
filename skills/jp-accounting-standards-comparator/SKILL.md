@@ -1,11 +1,11 @@
 ---
 name: jp-accounting-standards-comparator
-description: "Compare Japanese listed companies across different accounting standards (J-GAAP, IFRS, US-GAAP) on an aligned basis using the time2analyze-edinet MCP server. Use when the user compares Japanese peers with mixed accounting standards, asks why operating profit/EBITDA/ROE differs between J-GAAP and IFRS filers, or needs J-GAAP-to-IFRS normalization adjustments. Not for full valuation (use jp-valuation-wacc-comps) or single-company deep dives (use jp-company-fundamental-teardown). Triggers (JA/ZH): 会計基準比較, 日本基準とIFRSの違い, のれん償却, 営業利益の定義, IFRS18, 新リース会計基準, 会计准则差异, 日本准则与IFRS对比, 商誉摊销."
+description: "Compare Japanese listed companies across different accounting standards (J-GAAP, IFRS, US-GAAP) on an aligned basis using the time2analyze MCP server. Use when the user compares Japanese peers with mixed accounting standards, asks why operating profit/EBITDA/ROE differs between J-GAAP and IFRS filers, or needs J-GAAP-to-IFRS normalization adjustments. Not for full valuation (use jp-valuation-wacc-comps) or single-company deep dives (use jp-company-fundamental-teardown). Triggers (JA/ZH): 会計基準比較, 日本基準とIFRSの違い, のれん償却, 営業利益の定義, IFRS18, 新リース会計基準, 会计准则差异, 日本准则与IFRS对比, 商誉摊销."
 ---
 
 # Japan Accounting Standards Comparator (J-GAAP vs IFRS / US-GAAP)
 
-Compare Japanese listed companies across accounting frameworks without falling into "apples-to-oranges" traps, using `time2analyze-edinet` MCP tools and `references/jgaap-vs-ifrs-matrix.md`.
+Compare Japanese listed companies across accounting frameworks without falling into "apples-to-oranges" traps, using `time2analyze` MCP tools and `references/jgaap-vs-ifrs-matrix.md`.
 
 ## Core Guardrails (always apply)
 

@@ -1,11 +1,11 @@
 ---
 name: jp-company-fundamental-teardown
-description: "Produce a structured, evidence-backed fundamental equity research teardown of a Japanese listed company (business model, profitability, cash-flow quality, ROIC & capital allocation, guidance track record, credit & EPS dilution) using the time2analyze-edinet MCP server. Use when the user asks for a deep-dive company analysis, fundamental teardown, earnings quality review, or investment research memo on a Japanese stock. Not for M&A due-diligence adjustments (use jp-fdd-qoe-bridge) or WACC/comps/DCF valuation (use jp-valuation-wacc-comps). Triggers (JA/ZH): 企業分析, 財務分析, ファンダメンタル分析, 銘柄分析, 決算分析, 収益の質, ROIC, 資本効率, 基本面分析, 公司深度分析, 财报分析, 盈利质量."
+description: "Produce a structured, evidence-backed fundamental equity research teardown of a Japanese listed company (business model, profitability, cash-flow quality, ROIC & capital allocation, guidance track record, credit & EPS dilution) using the time2analyze MCP server. Use when the user asks for a deep-dive company analysis, fundamental teardown, earnings quality review, or investment research memo on a Japanese stock. Not for M&A due-diligence adjustments (use jp-fdd-qoe-bridge) or WACC/comps/DCF valuation (use jp-valuation-wacc-comps). Triggers (JA/ZH): 企業分析, 財務分析, ファンダメンタル分析, 銘柄分析, 決算分析, 収益の質, ROIC, 資本効率, 基本面分析, 公司深度分析, 财报分析, 盈利质量."
 ---
 
 # Japan Listed Company Fundamental Teardown
 
-Deliver an institutional-grade fundamental research memo on a Japanese listed company using `time2analyze-edinet` MCP tools and `references/japan-fundamental-framework.md`.
+Deliver an institutional-grade fundamental research memo on a Japanese listed company using `time2analyze` MCP tools and `references/japan-fundamental-framework.md`.
 
 ## Core Guardrails (always apply)
 

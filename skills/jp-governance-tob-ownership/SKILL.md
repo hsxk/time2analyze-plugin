@@ -1,11 +1,11 @@
 ---
 name: jp-governance-tob-ownership
-description: "Analyze Japanese corporate governance, 5% large-shareholding filings (大量保有報告書), tender offers (TOB), cross-shareholdings (政策保有株式), parent-subsidiary listings, and capital actions using the time2analyze-edinet MCP server. Use when the user asks about activist stakes, large-holder changes, TOB rules or signals, policy shareholdings, or governance risk on a Japanese listed company. Not for accounting or audit red flags (use jp-red-flags-audit-review). Triggers (JA/ZH): 公開買付け, 5%ルール, アクティビスト, 親子上場, ガバナンス, 買収防衛, 要约收购, 举牌, 交叉持股, 公司治理."
+description: "Analyze Japanese corporate governance, 5% large-shareholding filings (大量保有報告書), tender offers (TOB), cross-shareholdings (政策保有株式), parent-subsidiary listings, and capital actions using the time2analyze MCP server. Use when the user asks about activist stakes, large-holder changes, TOB rules or signals, policy shareholdings, or governance risk on a Japanese listed company. Not for accounting or audit red flags (use jp-red-flags-audit-review). Triggers (JA/ZH): 公開買付け, 5%ルール, アクティビスト, 親子上場, ガバナンス, 買収防衛, 要约收购, 举牌, 交叉持股, 公司治理."
 ---
 
 # Japan Corporate Governance, TOB & Large Shareholding Review
 
-Analyze ownership shifts, takeover dynamics, and cross-shareholding governance on Japanese listed issuers using `time2analyze-edinet` MCP tools and `references/tob-5pct-cross-shareholding-rules.md`.
+Analyze ownership shifts, takeover dynamics, and cross-shareholding governance on Japanese listed issuers using `time2analyze` MCP tools and `references/tob-5pct-cross-shareholding-rules.md`.
 
 ## Core Guardrails (always apply)
 
