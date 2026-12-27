@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3 — 2026-12-27
+
+### Changed
+- Added trilingual (English / Japanese / Chinese) listing descriptions across `plugin.json`, `.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`, and `directory-plugin/.claude-plugin/plugin.json`.
+- Added trilingual overview introductions to `README.md`, `directory-plugin/README.md`, and `.github/scripts/sync_directory_plugin.py`.
+
 ## 0.4.2 — 2026-12-26
 
 ### Changed

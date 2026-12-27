@@ -1,6 +1,10 @@
 # Time2Analyze
 
-Pull **Japanese EDINET** and **US SEC EDGAR** statutory filings directly into Claude — then turn them into editable `.pptx` company decks, live-formula `.xlsx` DCF/Comps models, or source-cited Japan M&A, accounting, and governance reviews.
+**English** — Pull **Japanese EDINET** and **US SEC EDGAR** statutory filings directly into Claude — then turn them into editable `.pptx` company decks, live-formula `.xlsx` DCF/Comps models, or source-cited Japan M&A, accounting, and governance reviews.
+
+**日本語** — 日本の **EDINET**（有価証券報告書等）および米国の **SEC EDGAR** の法定開示データを Claude に直接取り込み、編集可能な `.pptx` 企業概要資料、数式付き `.xlsx` DCF/マルチプル評価モデル、出典付きの日本 M&A・会計基準・ガバナンス分析を作成できます。
+
+**中文** — 将日本 **EDINET**（有价证券报告书等）与美国 **SEC EDGAR** 官方披露数据直接接入 Claude，快速生成可编辑的 `.pptx` 公司概览演示文稿、带动态公式的 `.xlsx` DCF/可比公司估值模型，以及附带原始公告引用的日本 M&A、会计准则与公司治理分析。
 
 ## Authentication
 Sign in with your Time2Analyze account via OAuth 2.1 when connecting the remote MCP server, or use a `dsmcp_*` API key from [time2analyze.com/mcp](https://time2analyze.com/mcp).
